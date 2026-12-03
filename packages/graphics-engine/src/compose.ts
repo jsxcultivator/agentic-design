@@ -438,6 +438,7 @@ export const RECIPES: Record<string, { run: Recipe; scheme: Scheme[]; about: str
   stat: { run: stat, scheme: ['base', 'inverse', 'brand'], about: 'One giant number or offer with supporting headline.' },
   wide: { run: wide, scheme: ['base', 'inverse', 'brand'], about: 'Horizontal banner: text, CTA and an art end-cap.' },
   slide: { run: slide, scheme: ['base', 'inverse'], about: 'Presentation slide: title, bullets and a visual or stat panel.' },
+  blank: { run: () => undefined, scheme: ['base', 'inverse', 'brand'], about: 'Empty artboard in the theme background. Nothing is composed: build the design yourself with edit_graphic add_element operations.' },
 };
 
 function pickRecipe(brief: GraphicBrief, t: Theme, W: number, H: number, c: GraphicContent, variant: number): { name: string; scheme: Scheme } {
@@ -481,7 +482,8 @@ export function composeGraphic(brief: GraphicBrief): { doc: GraphicDoc; notes: s
   RECIPES[name].run(b);
   const artboard: Artboard = { id: newId('ab'), name: def.label, width: W, height: H, background: b.tone.bg, elements: b.els };
   const notes: string[] = [];
-  if (derived.length) notes.push(`Copy for [${derived.join(', ')}] was written by the engine from the description. Pass content.{headline, subheadline, cta, eyebrow, brand} to control the exact words.`);
+  if (name === 'blank') notes.push('Blank artboard created. Add elements with edit_graphic operations ({ op: "add_element", element: { type, x, y, width, height, ... } }); coordinates are artboard pixels.');
+  else if (derived.length) notes.push(`Copy for [${derived.join(', ')}] was written by the engine from the description. Pass content.{headline, subheadline, cta, eyebrow, brand} to control the exact words.`);
   if (brief.type && !GRAPHIC_TYPES[brief.type]) notes.push(`Unknown type "${brief.type}" was treated as a custom canvas. Known types: ${Object.keys(GRAPHIC_TYPES).join(', ')}.`);
   return {
     doc: { kind: 'graphic', theme, artboards: [artboard], meta: { type, recipe: name, description: brief.description, style: brief.style, seed, variant, content, imageAssetId: brief.image } },

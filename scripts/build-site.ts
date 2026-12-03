@@ -9,6 +9,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { DEFAULT_PROJECT_ID, Engine, runTool, toolCatalog } from '@adi/design-engine';
 import { closeBrowser } from '@adi/renderer';
+import { DEMOS, KILN_VARIANTS, UI_DEMOS, type Demo } from './demos.ts';
 
 const site = path.resolve('site');
 const assets = path.join(site, 'assets');
@@ -26,103 +27,140 @@ async function webp(from: string, name: string, maxWidth: number) {
   return { src: `assets/${name}.webp`, width: info.width, height: info.height };
 }
 
-interface Example { id: string; kind: 'graphic' | 'ui'; title: string; tool: string; args: Record<string, unknown>; image: { src: string; width: number; height: number }; ms: number; facts: string[] }
-const examples: Example[] = [];
+type Img = { src: string; width: number; height: number };
+type Call = { tool: string; args: Record<string, unknown>; ms: number };
+type Step = Call & { image: Img; says: string; version: number };
+interface Work { id: string; type: 'graphic' | 'ui'; title: string; kind: string; image: Img; study?: Demo['study']; calls: Call[]; facts: string[]; score?: number }
+const works: Work[] = [];
+const dataUrl = async (file: string) => `data:image/webp;base64,${(await sharp(file).resize({ width: 520 }).webp({ quality: 80 }).toBuffer()).toString('base64')}`;
+const short = (v: unknown): unknown => typeof v === 'string' && v.startsWith('data:') ? `${v.slice(0, 22)}... (render of the label, ${Math.round(v.length / 1370)} KB)` : Array.isArray(v) ? v.map(short) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, short(x)])) : v;
 
-async function graphic(id: string, title: string, tool: string, args: Record<string, unknown>, artboard = 0) {
-  const { data, ms } = await call(tool, args);
-  const image = await webp(data.previews[artboard].path, id, 1200);
-  const ab = data.artboards[artboard];
-  examples.push({ id, kind: 'graphic', title, tool, args, image, ms, facts: [`${ab.width} x ${ab.height}`, `${ab.elements ?? data.artboards.length} ${ab.elements ? 'editable elements' : 'artboards'}`, ...(data.layout ? [`layout: ${data.layout}`] : []), `theme: ${data.theme.name}`] });
-  console.log(`  ${id} (${tool}, ${ms} ms)`);
-  return data;
+/** Runs one demo exactly as an agent would: import artwork, open a blank artboard, add elements, inspect. */
+async function build(d: Demo, record?: Step[]) {
+  const calls: Call[] = [];
+  const run = async (tool: string, args: Record<string, unknown>, shown = args) => { const r = await call(tool, args); calls.push({ tool, args: shown, ms: r.ms }); return r; };
+  const ids: Record<string, string> = {};
+  for (const [k, file] of Object.entries(d.assets ?? {})) ids[k] = (await run('import_asset', { path: path.resolve(file), name: k }, { path: file, name: k })).data.asset_id;
+  const created = await run('create_graphic', d.create);
+  const id = created.data.design_id as string;
+  let last = created.data;
+  if (record) record.push({ ...calls[calls.length - 1], image: await webp(last.previews[0].path, `session-${record.length + 1}`, 1080), says: 'Open a blank artboard with the palette and typefaces decided from the reference', version: last.version });
+  for (const s of d.steps) {
+    const operations = s.elements.map((e) => ({ op: 'add_element', element: typeof e.src === 'string' && e.src.startsWith('$') ? { ...e, src: ids[e.src.slice(1)] } : e }));
+    last = (await run('edit_graphic', { design_id: id, operations })).data;
+    if (record) record.push({ ...calls[calls.length - 1], image: await webp(last.previews[0].path, `session-${record.length + 1}`, 1080), says: s.says, version: last.version });
+  }
+  const report = (await run('inspect_design', { design_id: id })).data;
+  const ab = last.artboards[0];
+  return { id, calls, preview: last.previews[0].path as string, score: report.score as number, facts: [`${ab.width} x ${ab.height}`, `${ab.elements} editable elements`, `inspection ${report.score}/100`] };
 }
 
 console.log('graphics');
-// ---- one recorded agent session: create, then three small edits. Each step keeps its call and its render.
-type Step = { tool: string; args: Record<string, unknown>; image: { src: string; width: number; height: number }; ms: number; says: string; version: number };
 const session: Step[] = [];
-const createArgs = {
-  type: 'instagram_post', description: 'A premium promotional graphic for a technology brand', style: 'modern, bold, editorial',
-  content: { brand: 'Lumen', eyebrow: 'New release', headline: 'See every signal sooner', subheadline: 'Lumen 3 turns raw product data into answers your whole team can act on.', cta: 'Start free' },
-};
-const created = await call('create_graphic', createArgs);
-const post = created.data;
-const id = post.design_id as string;
-session.push({ tool: 'create_graphic', args: createArgs, image: await webp(post.previews[0].path, 'session-1', 1080), ms: created.ms, says: 'Compose the post from a brief', version: post.version });
-console.log(`  session 1 create_graphic (${created.ms} ms)`);
+const built: Record<string, Awaited<ReturnType<typeof build>>> = {};
+for (const d of DEMOS) {
+  const b = built[d.id] = await build(d, d.id === 'exhibition-poster' ? session : undefined);
+  works.push({ id: d.id, type: 'graphic', title: d.title, kind: d.kind, image: await webp(b.preview, d.id, 1200), study: d.study, calls: b.calls, facts: b.facts, score: b.score });
+  console.log(`  ${d.id} (${b.calls.length} calls, score ${b.score})`);
+}
 
-// The document the agent now holds: every element with its role, box and type properties.
-const doc = (await call('get_design', { design_id: id, detail: 'full' })).data.document;
+// ---- the recorded session continues on the poster: one small edit, then a second size.
+const posterId = built['exhibition-poster'].id;
+async function step(tool: string, args: Record<string, unknown>, says: string, preview: (d: Out) => string) {
+  const r = await call(tool, args);
+  session.push({ tool, args, ms: r.ms, image: await webp(preview(r.data), `session-${session.length + 1}`, 1080), says, version: r.data.version });
+  return r.data;
+}
+await step('edit_graphic', { design_id: posterId, operations: [{ op: 'update_element', where: { name: 'Dates' }, props: { text: 'Extended to 31 August 2027' } }, { op: 'update_element', where: { name: 'Name' }, props: { fill: '#B5341F' } }] }, 'The run is extended: change one line and turn the name seal red. Nothing else is touched', (d) => d.previews[0].path);
+// The document the agent holds at this point: every element with its box and type properties.
+const doc = (await call('get_design', { design_id: posterId, detail: 'full' })).data.document;
 const ab0 = doc.artboards[0];
 const layers: Out[] = [];
 (function walk(els: Out[], depth: number) {
   for (const e of [...els].reverse()) {
     layers.push({ id: e.id, type: e.type, role: e.role ?? null, name: e.name ?? e.role ?? e.type, depth, x: Math.round(e.x), y: Math.round(e.y), w: Math.round(e.width), h: Math.round(e.height),
-      ...(e.type === 'text' ? { text: e.text, fontFamily: e.fontFamily, fontSize: Math.round(e.fontSize), fontWeight: e.fontWeight } : {}), ...(typeof e.fill === 'string' ? { fill: e.fill } : e.fill ? { fill: `${e.fill.type} gradient` } : {}), ...(e.opacity !== undefined ? { opacity: e.opacity } : {}) });
+      ...(e.type === 'text' ? { text: e.text, fontFamily: e.fontFamily, fontSize: Math.round(e.fontSize), fontWeight: e.fontWeight } : {}), ...(typeof e.fill === 'string' ? { fill: e.fill } : {}), ...(e.stroke ? { fill: e.stroke } : {}) });
     if (e.type === 'group') walk(e.children, depth + 1);
   }
 })(ab0.elements, 0);
-const artboard = { name: ab0.name, width: ab0.width, height: ab0.height, background: typeof ab0.background === 'string' ? ab0.background : 'gradient' };
+const artboard = { name: ab0.name, width: ab0.width, height: ab0.height, image: session[session.length - 1].image };
+await step('resize_design', { design_id: posterId, type: 'instagram_story', as_new_artboard: true }, 'Add a story-sized artboard of the same poster', (d) => d.previews[d.previews.length - 1].path);
+console.log(`  session: ${session.length} steps`);
 
-async function step(n: number, tool: string, args: Record<string, unknown>, says: string, preview: (d: Out) => string) {
-  const r = await call(tool, args);
-  session.push({ tool, args, image: await webp(preview(r.data), `session-${n}`, 1080), ms: r.ms, says, version: r.data.version });
-  console.log(`  session ${n} ${tool} (${r.ms} ms)`);
-  return r.data;
+// ---- two more bags from the same label, one edit call each.
+const labelPaths: Record<string, string> = { guji: built['coffee-bag'].preview };
+const coffee = DEMOS.find((d) => d.id === 'coffee-bag')!;
+for (const v of KILN_VARIANTS) {
+  const b = await build(coffee);
+  const args = { design_id: b.id, operations: [
+    { op: 'update_element', where: { name: 'Ground' }, props: { fill: v.ground } }, { op: 'update_element', where: { name: 'Sun' }, props: { fill: v.sun } },
+    { op: 'update_element', where: { type: 'text' }, props: { fill: v.ink } }, { op: 'update_element', where: { type: 'line' }, props: { stroke: v.ink } },
+    ...Object.entries(v.facts).map(([name, text]) => ({ op: 'update_element', where: { name }, props: { text } })),
+  ] };
+  const r = await call('edit_graphic', args);
+  const report = (await call('inspect_design', { design_id: b.id })).data;
+  labelPaths[v.id] = r.data.previews[0].path;
+  works.push({ id: `coffee-bag-${v.id}`, type: 'graphic', title: `Same label, ${v.name}`, kind: 'One edit call on the label above', image: await webp(r.data.previews[0].path, `coffee-bag-${v.id}`, 1200), calls: [{ tool: 'edit_graphic', args, ms: r.ms }], facts: ['1 call', `${args.operations.length} operations`, `inspection ${report.score}/100`], score: report.score });
+  console.log(`  coffee-bag-${v.id} (score ${report.score})`);
 }
-await step(2, 'edit_graphic', { design_id: id, operations: [{ op: 'update_element', where: { role: 'headline' }, props: { text: 'Know before the meeting ends' } }, { op: 'update_element', where: { role: 'cta' }, props: { text: 'Try Lumen 3 free' } }] }, 'Rewrite two elements, nothing else moves', (d) => d.previews[0].path);
-await step(3, 'update_design', { design_id: id, theme: { palette: ['#FF5A1F', '#FFD9C7'], fonts: { display: 'Bricolage Grotesque' } } }, 'Re-theme: new palette and display face', (d) => d.previews[0].path);
-await step(4, 'resize_design', { design_id: id, type: 'instagram_story', as_new_artboard: true }, 'Add a story-sized artboard for the same design', (d) => d.previews[d.previews.length - 1].path);
+// ---- the three bags on one shelf: the agent's own renders become assets for the next design.
+{
+  const calls: Call[] = [];
+  const ids: string[] = [];
+  for (const k of ['huila', 'guji', 'nyeri']) { const a = await call('import_asset', { path: labelPaths[k], name: `Kiln ${k} label` }); ids.push(a.data.asset_id); calls.push({ tool: 'import_asset', args: { path: `(render of the ${k} label)`, name: `Kiln ${k} label` }, ms: a.ms }); }
+  const c = await call('create_graphic', { type: 'custom', layout: 'blank', dimensions: { width: 1600, height: 1200 }, description: 'Three coffee bags on a dark shelf', palette: ['#D8412F', '#F2B632'], dark: true });
+  calls.push({ tool: 'create_graphic', args: { type: 'custom', layout: 'blank', dimensions: { width: 1600, height: 1200 }, description: 'Three coffee bags on a dark shelf', palette: ['#D8412F', '#F2B632'], dark: true }, ms: c.ms });
+  const bag = (i: number, x: number, y: number, w: number, rot: number) => ({ op: 'add_element', element: { type: 'image', name: `Bag ${i + 1}`, role: 'image', src: ids[i], x, y, width: w, height: Math.round(w * 1.25), fit: 'cover', rotation: rot, radius: 10, shadow: { x: 0, y: 30, blur: 60, color: '#000000', opacity: 0.45 } } });
+  const args = { design_id: c.data.design_id, operations: [{ op: 'add_element', element: { type: 'rect', name: 'Shelf', role: 'background', x: 0, y: 0, width: 1600, height: 1200, fill: '#17181E' } }, bag(0, 120, 330, 440, -7), bag(2, 1040, 330, 440, 7), bag(1, 540, 250, 520, 0)] };
+  const r = await call('edit_graphic', args);
+  calls.push({ tool: 'edit_graphic', args, ms: r.ms });
+  labelPaths.shelf = r.data.previews[0].path;
+  works.push({ id: 'coffee-shelf', type: 'graphic', title: 'Product shot', kind: 'Built from the three label renders', image: await webp(r.data.previews[0].path, 'coffee-shelf', 1200), calls, facts: ['1600 x 1200', 'uses three earlier renders as assets'] });
+  console.log('  coffee-shelf');
+}
 
-await graphic('poster', 'Poster', 'create_poster', { description: 'Jazz festival poster for Blue Note Lisbon', style: 'retro vintage', content: { headline: 'Blue Note Lisbon', subheadline: 'Three nights of live jazz on the river', eyebrow: 'Summer sessions', date: 'June 12 to 14' } });
-await graphic('logo', 'Logo system', 'create_logo', { name: 'Northwind', tagline: 'Analytics for humans', style: 'minimal' });
-await graphic('banner', 'Web banner', 'create_banner', { description: 'Summer sale banner for Solstice outdoor gear', style: 'sport energy', content: { headline: 'Summer sale: up to 40% off', cta: 'Shop now', brand: 'Solstice' } });
-await graphic('advertisement', 'Advertisement', 'create_advertisement', { description: 'Launch ad for Aurum, a private members card', style: 'luxury gold', content: { headline: 'Membership has its moments', subheadline: 'Aurum opens doors in 140 cities.', cta: 'Request an invitation', brand: 'Aurum' } });
-await graphic('slide', 'Presentation slide', 'create_presentation_slide', { title: 'Q3 in three numbers', bullets: ['Revenue grew 38%', 'Net retention reached 124%', 'Payback fell to 9 months'], stat: '38%', brand: 'Northwind', style: 'swiss poster' });
-await graphic('illustration', 'Illustration', 'create_illustration', { description: 'Calm abstract landscape at dusk for a wellness app', style: 'organic wellness', dimensions: { width: 1600, height: 1000 } });
-
-// The inspect -> fix loop, on a deliberately broken second copy of the same brief.
-const copy = (await call('create_graphic', createArgs)).data;
-const full = (await call('get_design', { design_id: copy.design_id, detail: 'full' })).data.document;
-const sub = full.artboards[0].elements.find((e: Out) => e.role === 'subheadline');
-const breakArgs = { design_id: copy.design_id, operations: [{ op: 'update_element', id: sub.id, props: { fill: full.artboards[0].background } }, { op: 'transform_element', id: sub.id, x: 700 }] };
+// ---- inspect -> fix, on a second copy of the poster that is broken on purpose.
+const copy = await build(DEMOS[0]);
+const full = (await call('get_design', { design_id: copy.id, detail: 'full' })).data.document;
+const named = (n: string) => full.artboards[0].elements.find((e: Out) => e.name === n);
+const breakArgs = { design_id: copy.id, operations: [{ op: 'update_element', id: named('Line').id, props: { fill: '#D9CFB8' } }, { op: 'transform_element', id: named('Facts').id, x: 1010 }] };
 const broken = (await call('edit_graphic', breakArgs)).data;
 const brokenImage = await webp(broken.previews[0].path, 'inspect-before', 720);
-const report = (await call('inspect_design', { design_id: copy.design_id })).data;
-const fixed = (await call('inspect_design', { design_id: copy.design_id, auto_fix: true })).data;
-const fixedImage = await webp((await call('render_design', { design_id: copy.design_id })).data.previews[0].path, 'inspect-after', 720);
+const report = (await call('inspect_design', { design_id: copy.id })).data;
+const fixed = (await call('inspect_design', { design_id: copy.id, auto_fix: true })).data;
+const fixedImage = await webp((await call('render_design', { design_id: copy.id })).data.previews[0].path, 'inspect-after', 720);
 const inspection = {
   broke: breakArgs.operations,
-  before: { score: report.score, passed: report.passed, image: brokenImage, issues: report.issues.slice(0, 4).map((i: Out) => ({ code: i.code, severity: i.severity, message: i.message, elementId: i.elementId, fix: i.fix })) },
+  before: { score: report.score, passed: report.passed, image: brokenImage, issues: report.issues.filter((i: Out) => i.severity !== 'info').slice(0, 4).map((i: Out) => ({ code: i.code, severity: i.severity, message: i.message, elementId: i.elementId, fix: i.fix })) },
   after: { score: fixed.score, passed: fixed.passed, image: fixedImage, applied: fixed.auto_fix?.applied, errors: fixed.counts.error },
 };
+console.log(`  inspection ${report.score} -> ${fixed.score}`);
 
 console.log('interfaces');
-async function ui(id: string, title: string, tool: string, args: Record<string, unknown>, shot: 'screenshot' | 'board') {
-  const { data, ms } = await call(tool, args);
-  let from: string;
-  if (shot === 'board') from = data.previews[0].path;
-  else from = (await call('take_design_screenshot', { design_id: data.design_id, viewports: ['desktop'] })).data.screenshots[0].path;
-  const image = await webp(from, id, 1440);
+const img: Record<string, string> = {};
+for (const [k, file] of Object.entries(labelPaths)) img[k] = await dataUrl(file);
+const uiIds: Record<string, string> = {};
+for (const d of UI_DEMOS(img)) {
+  const { data, ms } = await call(d.tool, d.args);
+  uiIds[d.id] = data.design_id;
+  const from = d.shot === 'board' ? data.previews[0].path : (await call('take_design_screenshot', { design_id: data.design_id, viewports: ['desktop'] })).data.screenshots[0].path;
   const blocks = data.screens.reduce((n: number, s: Out) => n + s.blocks.length, 0);
-  examples.push({ id, kind: 'ui', title, tool, args, image, ms, facts: [`${data.screens.length} ${data.screens.length === 1 ? 'screen' : 'screens'}`, `${blocks} blocks`, `theme: ${data.theme.name}`, 'exports to React + Tailwind'] });
-  console.log(`  ${id} (${tool}, ${ms} ms)`);
-  return data;
+  const rep = (await call('inspect_design', { design_id: data.design_id })).data;
+  works.push({ id: d.id, type: 'ui', title: d.title, kind: d.kind, image: await webp(from, d.id, 1440), study: d.study, calls: [{ tool: d.tool, args: short(d.args) as Record<string, unknown>, ms }], facts: [`${data.screens.length} ${data.screens.length === 1 ? 'screen' : 'screens'}`, `${blocks} blocks`, 'exports to React + Tailwind', `inspection ${rep.score}/100`], score: rep.score });
+  console.log(`  ${d.id} (${d.tool}, ${ms} ms, score ${rep.score}) ${(data.notes ?? []).join(' | ').slice(0, 200)}`);
 }
-const landing = await ui('landing-page', 'SaaS landing page', 'create_ui_design', { type: 'landing_page', description: 'A premium SaaS landing page for an AI analytics product', style: 'minimal, editorial, sophisticated', sections: ['hero', 'features', 'testimonials', 'pricing', 'faq', 'footer'], responsive: true, brand: 'Lumen' }, 'screenshot');
-await ui('dashboard', 'Analytics dashboard', 'create_dashboard_design', { description: 'Analytics dashboard for a SaaS product', variant: 'analytics', brand: 'Lumen' }, 'screenshot');
-await ui('mobile-app', 'Banking app, ten screens', 'create_mobile_app_design', { description: 'A banking application', brand: 'Kite', style: 'fintech trust', palette: ['#0B5FFF', '#FFB020'], screens: ['Onboarding', 'Login', 'Registration', 'Home dashboard', 'Transaction history', 'Transaction details', 'Cards', 'Transfers', 'Profile', 'Settings'] }, 'board');
+const storeMobile = await webp((await call('take_design_screenshot', { design_id: uiIds.store, viewports: ['mobile'] })).data.screenshots[0].path, 'store-mobile', 780);
 
-// The landing page as the engine exports it: one self-contained HTML file, shown live in an iframe.
-const html = (await call('export_design', { design_id: landing.design_id, format: 'html' })).data;
-fs.copyFileSync(html.path, path.join(assets, 'landing-page.html'));
-const react = (await call('export_design', { design_id: landing.design_id, format: 'react', inline: true })).data;
+// The store as the engine exports it: one self-contained HTML file, shown live in an iframe, and the React project.
+const html = (await call('export_design', { design_id: uiIds.store, format: 'html' })).data;
+fs.copyFileSync(html.path, path.join(assets, 'store.html'));
+const react = (await call('export_design', { design_id: uiIds.store, format: 'react', inline: true })).data;
 const reactFiles = Object.keys(react.source_files).sort();
-const sample = 'src/screens/LandingPagePage.tsx';
+const sample = reactFiles.find((f) => /screens\//.test(f)) ?? reactFiles[0];
+const source = String(react.source_files[sample]).replace(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g, 'data:image/webp;base64,...');
 
 const tools = toolCatalog().map((t) => ({ name: t.name, group: t.group, summary: t.description.split(/(?<=\.)\s/)[0] }));
-const data = { generatedAt: new Date().toISOString().slice(0, 10), session, artboard, layers, examples, inspection, react: { files: reactFiles, sample, source: react.source_files[sample] }, tools };
+const data = { generatedAt: new Date().toISOString().slice(0, 10), session, artboard, layers, works, storeMobile, inspection, react: { files: reactFiles, sample, source }, tools };
 fs.writeFileSync(path.join(site, 'data.js'), `// Generated by scripts/build-site.ts from real tool calls. Do not edit.\nwindow.ADI_DEMO = ${JSON.stringify(data, null, 1)};\n`);
 
 // Brand files and fonts the page needs.
@@ -131,11 +169,11 @@ const fonts = path.join(site, 'fonts');
 fs.mkdirSync(fonts, { recursive: true });
 const pkgDir = (pkg: string) => path.dirname(fs.realpathSync(path.resolve('packages/graphics-engine/node_modules', pkg, 'package.json')));
 for (const f of fs.readdirSync(fonts)) fs.rmSync(path.join(fonts, f));
-const faces: [string, string, number[]][] = [['@fontsource/bricolage-grotesque', 'bricolage-grotesque', [500, 600, 700]], ['@fontsource/dm-sans', 'dm-sans', [400, 500, 600]], ['@fontsource/ibm-plex-mono', 'ibm-plex-mono', [400, 500]]];
+const faces: [string, string, number[]][] = [['@fontsource/bricolage-grotesque', 'bricolage-grotesque', [400, 500, 600, 700, 800]], ['@fontsource/dm-sans', 'dm-sans', [400, 500, 600]], ['@fontsource/ibm-plex-mono', 'ibm-plex-mono', [400, 500]]];
 for (const [pkg, name, weights] of faces) for (const w of weights) fs.copyFileSync(path.join(pkgDir(pkg), 'files', `${name}-latin-${w}-normal.woff2`), path.join(fonts, `${name}-${w}.woff2`));
 
 await closeBrowser();
 await engine.close();
 fs.rmSync(dataDir, { recursive: true, force: true });
 const size = fs.readdirSync(assets).reduce((n, f) => n + fs.statSync(path.join(assets, f)).size, 0);
-console.log(`site/ built: ${examples.length} examples, ${tools.length} tools, assets ${(size / 1048576).toFixed(1)} MB`);
+console.log(`site/ built: ${works.length} works, ${session.length} session steps, ${tools.length} tools, assets ${(size / 1048576).toFixed(1)} MB`);

@@ -5,571 +5,3100 @@ window.ADI_DEMO = {
   {
    "tool": "create_graphic",
    "args": {
-    "type": "instagram_post",
-    "description": "A premium promotional graphic for a technology brand",
-    "style": "modern, bold, editorial",
-    "content": {
-     "brand": "Lumen",
-     "eyebrow": "New release",
-     "headline": "See every signal sooner",
-     "subheadline": "Lumen 3 turns raw product data into answers your whole team can act on.",
-     "cta": "Start free"
+    "type": "poster",
+    "layout": "blank",
+    "dimensions": {
+     "width": 1200,
+     "height": 1600
+    },
+    "description": "Exhibition poster for a Hokusai print show",
+    "palette": [
+     "#17324F",
+     "#E8DDC6"
+    ],
+    "dark": false,
+    "fonts": {
+     "display": "Anton",
+     "body": "Archivo"
     }
    },
+   "ms": 234,
    "image": {
     "src": "assets/session-1.webp",
     "width": 1080,
-    "height": 1350
+    "height": 1440
    },
-   "ms": 2952,
-   "says": "Compose the post from a brief",
+   "says": "Open a blank artboard with the palette and typefaces decided from the reference",
    "version": 1
   },
   {
    "tool": "edit_graphic",
    "args": {
-    "design_id": "dsn_i8y6s6p25n",
+    "design_id": "dsn_c7frh3mllq",
+    "operations": [
+     {
+      "op": "add_element",
+      "element": {
+       "type": "rect",
+       "name": "Paper",
+       "x": 0,
+       "y": 0,
+       "width": 1200,
+       "height": 1600,
+       "fill": "#E8DDC6",
+       "role": "background"
+      }
+     },
+     {
+      "op": "add_element",
+      "element": {
+       "type": "image",
+       "name": "The Great Wave",
+       "role": "image",
+       "src": "ast_1d455182e28b7944",
+       "x": 0,
+       "y": 778,
+       "width": 1200,
+       "height": 822,
+       "fit": "cover",
+       "focus": {
+        "x": 0.5,
+        "y": 0.5
+       }
+      }
+     },
+     {
+      "op": "add_element",
+      "element": {
+       "type": "text",
+       "name": "Name",
+       "text": "Hokusai",
+       "x": 60,
+       "y": 138,
+       "width": 1080,
+       "height": 350,
+       "fontFamily": "Anton",
+       "fontSize": 344,
+       "fontWeight": 400,
+       "fill": "#17324F",
+       "lineHeight": 1,
+       "role": "headline",
+       "textTransform": "uppercase"
+      }
+     }
+    ]
+   },
+   "ms": 691,
+   "image": {
+    "src": "assets/session-2.webp",
+    "width": 1080,
+    "height": 1440
+   },
+   "says": "Place the print and set the name across the full width",
+   "version": 2
+  },
+  {
+   "tool": "edit_graphic",
+   "args": {
+    "design_id": "dsn_c7frh3mllq",
+    "operations": [
+     {
+      "op": "add_element",
+      "element": {
+       "type": "text",
+       "name": "Venue",
+       "text": "Museum of Print, Rotterdam",
+       "x": 60,
+       "y": 62,
+       "width": 600,
+       "height": 34,
+       "fontFamily": "Archivo",
+       "fontSize": 28,
+       "fontWeight": 600,
+       "fill": "#17324F",
+       "lineHeight": 1.1,
+       "role": "brand"
+      }
+     },
+     {
+      "op": "add_element",
+      "element": {
+       "type": "text",
+       "name": "Dates",
+       "text": "14 March to 6 July 2027",
+       "x": 640,
+       "y": 62,
+       "width": 500,
+       "height": 34,
+       "fontFamily": "Archivo",
+       "fontSize": 28,
+       "fontWeight": 600,
+       "fill": "#17324F",
+       "lineHeight": 1.1,
+       "align": "right",
+       "role": "label"
+      }
+     },
+     {
+      "op": "add_element",
+      "element": {
+       "type": "line",
+       "name": "Top rule",
+       "x": 60,
+       "y": 116,
+       "width": 1080,
+       "height": 0,
+       "stroke": "#17324F",
+       "strokeWidth": 3
+      }
+     },
+     {
+      "op": "add_element",
+      "element": {
+       "type": "text",
+       "name": "Line",
+       "text": "Thirty-six views of one mountain, and the wave nobody forgets.",
+       "x": 60,
+       "y": 536,
+       "width": 700,
+       "height": 200,
+       "fontFamily": "Instrument Serif",
+       "fontSize": 64,
+       "fontWeight": 400,
+       "fill": "#17324F",
+       "lineHeight": 1.04,
+       "role": "subheadline"
+      }
+     },
+     {
+      "op": "add_element",
+      "element": {
+       "type": "text",
+       "name": "Facts",
+       "text": "92 woodblock prints\nOpen daily, 10 to 18\nTickets from €14",
+       "x": 830,
+       "y": 544,
+       "width": 310,
+       "height": 130,
+       "fontFamily": "Archivo",
+       "fontSize": 27,
+       "fontWeight": 500,
+       "fill": "#17324F",
+       "lineHeight": 1.45,
+       "role": "body",
+       "align": "right"
+      }
+     }
+    ]
+   },
+   "ms": 793,
+   "image": {
+    "src": "assets/session-3.webp",
+    "width": 1080,
+    "height": 1440
+   },
+   "says": "Add the line that sells the show, and the facts",
+   "version": 3
+  },
+  {
+   "tool": "edit_graphic",
+   "args": {
+    "design_id": "dsn_c7frh3mllq",
     "operations": [
      {
       "op": "update_element",
       "where": {
-       "role": "headline"
+       "name": "Dates"
       },
       "props": {
-       "text": "Know before the meeting ends"
+       "text": "Extended to 31 August 2027"
       }
      },
      {
       "op": "update_element",
       "where": {
-       "role": "cta"
+       "name": "Name"
       },
       "props": {
-       "text": "Try Lumen 3 free"
+       "fill": "#B5341F"
       }
      }
     ]
    },
+   "ms": 825,
    "image": {
-    "src": "assets/session-2.webp",
+    "src": "assets/session-4.webp",
     "width": 1080,
-    "height": 1350
+    "height": 1440
    },
-   "ms": 2804,
-   "says": "Rewrite two elements, nothing else moves",
-   "version": 2
-  },
-  {
-   "tool": "update_design",
-   "args": {
-    "design_id": "dsn_i8y6s6p25n",
-    "theme": {
-     "palette": [
-      "#FF5A1F",
-      "#FFD9C7"
-     ],
-     "fonts": {
-      "display": "Bricolage Grotesque"
-     }
-    }
-   },
-   "image": {
-    "src": "assets/session-3.webp",
-    "width": 1080,
-    "height": 1350
-   },
-   "ms": 2774,
-   "says": "Re-theme: new palette and display face",
-   "version": 3
+   "says": "The run is extended: change one line and turn the name seal red. Nothing else is touched",
+   "version": 4
   },
   {
    "tool": "resize_design",
    "args": {
-    "design_id": "dsn_i8y6s6p25n",
+    "design_id": "dsn_c7frh3mllq",
     "type": "instagram_story",
     "as_new_artboard": true
    },
+   "ms": 548,
    "image": {
-    "src": "assets/session-4.webp",
+    "src": "assets/session-5.webp",
     "width": 900,
     "height": 1600
    },
-   "ms": 2015,
-   "says": "Add a story-sized artboard for the same design",
-   "version": 4
+   "says": "Add a story-sized artboard of the same poster",
+   "version": 5
   }
  ],
  "artboard": {
-  "name": "Instagram post (4:5)",
-  "width": 1080,
-  "height": 1350,
-  "background": "#0A0F1F"
+  "name": "Poster (18x24)",
+  "width": 1200,
+  "height": 1600,
+  "image": {
+   "src": "assets/session-4.webp",
+   "width": 1080,
+   "height": 1440
+  }
  },
  "layers": [
   {
-   "id": "el_k7ztugds0c",
+   "id": "el_gq54w3racj",
    "type": "text",
-   "role": "headline",
-   "name": "headline",
+   "role": "body",
+   "name": "Facts",
    "depth": 0,
-   "x": 81,
-   "y": 403,
-   "w": 918,
-   "h": 617,
-   "text": "See every signal sooner",
-   "fontFamily": "Space Grotesk",
-   "fontSize": 206,
-   "fontWeight": 700,
-   "fill": "#F2F5FF"
+   "x": 830,
+   "y": 544,
+   "w": 310,
+   "h": 130,
+   "text": "92 woodblock prints\nOpen daily, 10 to 18\nTickets from €14",
+   "fontFamily": "Archivo",
+   "fontSize": 27,
+   "fontWeight": 500,
+   "fill": "#17324F"
   },
   {
-   "id": "el_xq52glyt4z",
+   "id": "el_zklltt0ob7",
    "type": "text",
    "role": "subheadline",
-   "name": "subheadline",
+   "name": "Line",
    "depth": 0,
-   "x": 81,
-   "y": 1051,
-   "w": 749,
-   "h": 102,
-   "text": "Lumen 3 turns raw product data into answers your whole team can act on.",
-   "fontFamily": "Inter",
-   "fontSize": 35,
+   "x": 60,
+   "y": 536,
+   "w": 700,
+   "h": 200,
+   "text": "Thirty-six views of one mountain, and the wave nobody forgets.",
+   "fontFamily": "Instrument Serif",
+   "fontSize": 64,
    "fontWeight": 400,
-   "fill": "#9AA6C7"
+   "fill": "#17324F"
   },
   {
-   "id": "grp_e3l7zym2uh",
-   "type": "group",
+   "id": "el_kh84gonntj",
+   "type": "line",
    "role": null,
-   "name": "CTA",
+   "name": "Top rule",
    "depth": 0,
-   "x": 81,
-   "y": 1194,
-   "w": 216,
-   "h": 75
+   "x": 60,
+   "y": 116,
+   "w": 1080,
+   "h": 0,
+   "fill": "#17324F"
   },
   {
-   "id": "el_cdkjj2ol5r",
+   "id": "el_ony6tqi5ly",
    "type": "text",
-   "role": "cta",
-   "name": "cta",
-   "depth": 1,
-   "x": 81,
-   "y": 1194,
-   "w": 216,
-   "h": 75,
-   "text": "Start free",
-   "fontFamily": "Inter",
-   "fontSize": 30,
-   "fontWeight": 600,
-   "fill": "#0b0b0f"
-  },
-  {
-   "id": "el_szzu9lxx17",
-   "type": "rect",
-   "role": null,
-   "name": "cta-bg",
-   "depth": 1,
-   "x": 81,
-   "y": 1194,
-   "w": 216,
-   "h": 75,
-   "fill": "#4D7CFF"
-  },
-  {
-   "id": "el_lihy28mepk",
-   "type": "text",
-   "role": "eyebrow",
-   "name": "eyebrow",
+   "role": "label",
+   "name": "Dates",
    "depth": 0,
-   "x": 540,
-   "y": 86,
-   "w": 459,
-   "h": 28,
-   "text": "New release",
-   "fontFamily": "Inter",
-   "fontSize": 23,
+   "x": 640,
+   "y": 62,
+   "w": 500,
+   "h": 31,
+   "text": "Extended to 31 August 2027",
+   "fontFamily": "Archivo",
+   "fontSize": 28,
    "fontWeight": 600,
-   "fill": "#9AA6C7"
+   "fill": "#17324F"
   },
   {
-   "id": "el_l8gd42w9oe",
+   "id": "el_adn9sy1mhg",
    "type": "text",
    "role": "brand",
-   "name": "brand",
+   "name": "Venue",
    "depth": 0,
-   "x": 81,
-   "y": 81,
-   "w": 551,
-   "h": 38,
-   "text": "Lumen",
-   "fontFamily": "Space Grotesk",
-   "fontSize": 33,
-   "fontWeight": 700,
-   "fill": "#F2F5FF"
+   "x": 60,
+   "y": 62,
+   "w": 600,
+   "h": 34,
+   "text": "Museum of Print, Rotterdam",
+   "fontFamily": "Archivo",
+   "fontSize": 28,
+   "fontWeight": 600,
+   "fill": "#17324F"
   },
   {
-   "id": "el_mkl9lzlvmm",
-   "type": "ellipse",
-   "role": "decoration",
-   "name": "glow",
+   "id": "el_sk59zago4w",
+   "type": "text",
+   "role": "headline",
+   "name": "Name",
    "depth": 0,
-   "x": 540,
-   "y": -319,
-   "w": 907,
-   "h": 907,
-   "fill": "#4d7cff80"
+   "x": 60,
+   "y": 138,
+   "w": 1080,
+   "h": 350,
+   "text": "Hokusai",
+   "fontFamily": "Anton",
+   "fontSize": 344,
+   "fontWeight": 400,
+   "fill": "#B5341F"
   },
   {
-   "id": "el_ukr8wztcy6",
-   "type": "pattern",
-   "role": "decoration",
-   "name": "grid",
+   "id": "el_5belspaqq8",
+   "type": "image",
+   "role": "image",
+   "name": "The Great Wave",
+   "depth": 0,
+   "x": 0,
+   "y": 778,
+   "w": 1200,
+   "h": 822
+  },
+  {
+   "id": "el_849lisozdo",
+   "type": "rect",
+   "role": "background",
+   "name": "Paper",
    "depth": 0,
    "x": 0,
    "y": 0,
-   "w": 1080,
-   "h": 1350
+   "w": 1200,
+   "h": 1600,
+   "fill": "#E8DDC6"
   }
  ],
- "examples": [
+ "works": [
   {
-   "id": "poster",
-   "kind": "graphic",
-   "title": "Poster",
-   "tool": "create_poster",
-   "args": {
-    "description": "Jazz festival poster for Blue Note Lisbon",
-    "style": "retro vintage",
-    "content": {
-     "headline": "Blue Note Lisbon",
-     "subheadline": "Three nights of live jazz on the river",
-     "eyebrow": "Summer sessions",
-     "date": "June 12 to 14"
-    }
-   },
+   "id": "exhibition-poster",
+   "type": "graphic",
+   "title": "Exhibition poster",
+   "kind": "Poster, 1200 x 1600",
    "image": {
-    "src": "assets/poster.webp",
+    "src": "assets/exhibition-poster.webp",
     "width": 1200,
     "height": 1600
    },
-   "ms": 2287,
+   "study": {
+    "server": "Made Good Designs",
+    "call": "search_museum_art({ query: \"great wave Hokusai\" })",
+    "found": "Under the Wave off Kanagawa, Katsushika Hokusai, about 1830. Public domain. Palette #475666, #C7BAA0, #EDDFC3.",
+    "took": "The print itself, its Prussian blue for the type and its paper tone for the ground.",
+    "credit": "Art Institute of Chicago, Clarence Buckingham Collection (public domain)",
+    "link": "https://www.artic.edu/artworks/24645"
+   },
+   "calls": [
+    {
+     "tool": "import_asset",
+     "args": {
+      "path": "examples/art/hokusai-great-wave.jpg",
+      "name": "wave"
+     },
+     "ms": 59
+    },
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "poster",
+      "layout": "blank",
+      "dimensions": {
+       "width": 1200,
+       "height": 1600
+      },
+      "description": "Exhibition poster for a Hokusai print show",
+      "palette": [
+       "#17324F",
+       "#E8DDC6"
+      ],
+      "dark": false,
+      "fonts": {
+       "display": "Anton",
+       "body": "Archivo"
+      }
+     },
+     "ms": 234
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_c7frh3mllq",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Paper",
+         "x": 0,
+         "y": 0,
+         "width": 1200,
+         "height": 1600,
+         "fill": "#E8DDC6",
+         "role": "background"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "image",
+         "name": "The Great Wave",
+         "role": "image",
+         "src": "ast_1d455182e28b7944",
+         "x": 0,
+         "y": 778,
+         "width": 1200,
+         "height": 822,
+         "fit": "cover",
+         "focus": {
+          "x": 0.5,
+          "y": 0.5
+         }
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Name",
+         "text": "Hokusai",
+         "x": 60,
+         "y": 138,
+         "width": 1080,
+         "height": 350,
+         "fontFamily": "Anton",
+         "fontSize": 344,
+         "fontWeight": 400,
+         "fill": "#17324F",
+         "lineHeight": 1,
+         "role": "headline",
+         "textTransform": "uppercase"
+        }
+       }
+      ]
+     },
+     "ms": 691
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_c7frh3mllq",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Venue",
+         "text": "Museum of Print, Rotterdam",
+         "x": 60,
+         "y": 62,
+         "width": 600,
+         "height": 34,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#17324F",
+         "lineHeight": 1.1,
+         "role": "brand"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Dates",
+         "text": "14 March to 6 July 2027",
+         "x": 640,
+         "y": 62,
+         "width": 500,
+         "height": 34,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#17324F",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "line",
+         "name": "Top rule",
+         "x": 60,
+         "y": 116,
+         "width": 1080,
+         "height": 0,
+         "stroke": "#17324F",
+         "strokeWidth": 3
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Line",
+         "text": "Thirty-six views of one mountain, and the wave nobody forgets.",
+         "x": 60,
+         "y": 536,
+         "width": 700,
+         "height": 200,
+         "fontFamily": "Instrument Serif",
+         "fontSize": 64,
+         "fontWeight": 400,
+         "fill": "#17324F",
+         "lineHeight": 1.04,
+         "role": "subheadline"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Facts",
+         "text": "92 woodblock prints\nOpen daily, 10 to 18\nTickets from €14",
+         "x": 830,
+         "y": 544,
+         "width": 310,
+         "height": 130,
+         "fontFamily": "Archivo",
+         "fontSize": 27,
+         "fontWeight": 500,
+         "fill": "#17324F",
+         "lineHeight": 1.45,
+         "role": "body",
+         "align": "right"
+        }
+       }
+      ]
+     },
+     "ms": 793
+    },
+    {
+     "tool": "inspect_design",
+     "args": {
+      "design_id": "dsn_c7frh3mllq"
+     },
+     "ms": 177
+    }
+   ],
    "facts": [
-    "1800 x 2400",
-    "9 editable elements",
-    "layout: bold-type",
-    "theme: retro-print"
-   ]
+    "1200 x 1600",
+    "8 editable elements",
+    "inspection 99/100"
+   ],
+   "score": 99
   },
   {
-   "id": "logo",
-   "kind": "graphic",
-   "title": "Logo system",
-   "tool": "create_logo",
-   "args": {
-    "name": "Northwind",
-    "tagline": "Analytics for humans",
-    "style": "minimal"
-   },
+   "id": "seed-packet",
+   "type": "graphic",
+   "title": "Seed packet",
+   "kind": "Packaging front, 1080 x 1350",
    "image": {
-    "src": "assets/logo.webp",
+    "src": "assets/seed-packet.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "study": {
+    "server": "Made Good Designs",
+    "call": "search_museum_art({ query: \"botanical flowers print\" })",
+    "found": "Orange lily plate from The Botanical Magazine, 1807. CC0. Palette #7A3A31, #9D7058, #D1C2AD.",
+    "took": "The plate, framed like a specimen, with the leaf green as the ground and the petal orange for one line of type.",
+    "credit": "The Cleveland Museum of Art (CC0)",
+    "link": "https://clevelandart.org/art/1955.144"
+   },
+   "calls": [
+    {
+     "tool": "import_asset",
+     "args": {
+      "path": "examples/art/curtis-orange-lily.jpg",
+      "name": "lily"
+     },
+     "ms": 30
+    },
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "instagram_post",
+      "layout": "blank",
+      "description": "Front of a seed packet for heirloom orange lily bulbs",
+      "palette": [
+       "#26402F",
+       "#F0A070"
+      ],
+      "dark": true,
+      "fonts": {
+       "display": "Fraunces",
+       "body": "DM Sans"
+      }
+     },
+     "ms": 176
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_t32cgmprk8",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Ground",
+         "x": 0,
+         "y": 0,
+         "width": 1080,
+         "height": 1350,
+         "fill": "#26402F",
+         "role": "background"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "image",
+         "name": "Botanical plate",
+         "role": "image",
+         "src": "ast_8a7bf150744359fd",
+         "x": 64,
+         "y": 428,
+         "width": 952,
+         "height": 736,
+         "fit": "cover",
+         "focus": {
+          "x": 0.5,
+          "y": 0.4
+         }
+        }
+       }
+      ]
+     },
+     "ms": 532
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_t32cgmprk8",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Maker",
+         "text": "Field Notes Seed Co.",
+         "x": 64,
+         "y": 62,
+         "width": 600,
+         "height": 40,
+         "fontFamily": "DM Sans",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#EFE2CB",
+         "lineHeight": 1.1,
+         "role": "brand"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Number",
+         "text": "No. 12",
+         "x": 816,
+         "y": 62,
+         "width": 200,
+         "height": 40,
+         "fontFamily": "DM Sans",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#EFE2CB",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Name",
+         "text": "Orange lily",
+         "x": 64,
+         "y": 134,
+         "width": 952,
+         "height": 190,
+         "fontFamily": "Fraunces",
+         "fontSize": 178,
+         "fontWeight": 600,
+         "fill": "#EFE2CB",
+         "lineHeight": 1,
+         "role": "headline",
+         "letterSpacing": -0.025
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Latin name",
+         "text": "Lilium bulbiferum",
+         "x": 64,
+         "y": 326,
+         "width": 700,
+         "height": 70,
+         "fontFamily": "Fraunces",
+         "fontSize": 54,
+         "fontWeight": 400,
+         "fill": "#F0A070",
+         "lineHeight": 1.1,
+         "italic": true,
+         "role": "subheadline"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Count",
+         "text": "12 bulbs",
+         "x": 64,
+         "y": 1226,
+         "width": 240,
+         "height": 44,
+         "fontFamily": "DM Sans",
+         "fontSize": 32,
+         "fontWeight": 600,
+         "fill": "#EFE2CB",
+         "lineHeight": 1.1,
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Sowing",
+         "text": "Plant in autumn, 15 cm deep",
+         "x": 300,
+         "y": 1226,
+         "width": 480,
+         "height": 44,
+         "fontFamily": "DM Sans",
+         "fontSize": 32,
+         "fontWeight": 500,
+         "fill": "#EFE2CB",
+         "lineHeight": 1.1,
+         "align": "center",
+         "role": "body"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Season",
+         "text": "Flowers in June",
+         "x": 776,
+         "y": 1226,
+         "width": 240,
+         "height": 44,
+         "fontFamily": "DM Sans",
+         "fontSize": 32,
+         "fontWeight": 600,
+         "fill": "#EFE2CB",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       }
+      ]
+     },
+     "ms": 742
+    },
+    {
+     "tool": "inspect_design",
+     "args": {
+      "design_id": "dsn_t32cgmprk8"
+     },
+     "ms": 240
+    }
+   ],
+   "facts": [
+    "1080 x 1350",
+    "9 editable elements",
+    "inspection 100/100"
+   ],
+   "score": 100
+  },
+  {
+   "id": "coffee-bag",
+   "type": "graphic",
+   "title": "Coffee bag label",
+   "kind": "Packaging label, 1080 x 1350",
+   "image": {
+    "src": "assets/coffee-bag.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "study": {
+    "server": "Made Good Designs",
+    "call": "search_design_inspiration({ query: \"coffee brand packaging identity\" })",
+    "found": "Five roaster identities. All of them: one flat saturated colour, near-black type, off-white. None relies on a photo.",
+    "took": "The discipline: three flat colours and type doing all the work. The colours themselves are our own."
+   },
+   "calls": [
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "instagram_post",
+      "layout": "blank",
+      "description": "Front label for a bag of single-origin coffee",
+      "palette": [
+       "#F2B632",
+       "#D8412F"
+      ],
+      "dark": false,
+      "fonts": {
+       "display": "Unbounded",
+       "body": "Archivo"
+      }
+     },
+     "ms": 207
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_m8blyw25m3",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Ground",
+         "x": 0,
+         "y": 0,
+         "width": 1080,
+         "height": 1350,
+         "fill": "#F2B632",
+         "role": "background"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "ellipse",
+         "name": "Sun",
+         "role": "decoration",
+         "x": 400,
+         "y": -250,
+         "width": 940,
+         "height": 940,
+         "fill": "#D8412F"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Wordmark",
+         "text": "Kiln",
+         "x": 64,
+         "y": 600,
+         "width": 960,
+         "height": 340,
+         "fontFamily": "Unbounded",
+         "fontSize": 330,
+         "fontWeight": 800,
+         "fill": "#17181E",
+         "lineHeight": 1,
+         "role": "headline",
+         "letterSpacing": -0.04
+        }
+       }
+      ]
+     },
+     "ms": 238
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_m8blyw25m3",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Maker",
+         "text": "Coffee roasters, Porto",
+         "x": 64,
+         "y": 66,
+         "width": 500,
+         "height": 40,
+         "fontFamily": "Archivo",
+         "fontSize": 30,
+         "fontWeight": 600,
+         "fill": "#17181E",
+         "lineHeight": 1.1,
+         "role": "brand"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "line",
+         "name": "Rule",
+         "x": 64,
+         "y": 972,
+         "width": 952,
+         "height": 0,
+         "stroke": "#17181E",
+         "strokeWidth": 4
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Origin label",
+         "text": "Origin",
+         "x": 64,
+         "y": 1010,
+         "width": 300,
+         "height": 30,
+         "fontFamily": "Archivo",
+         "fontSize": 24,
+         "fontWeight": 500,
+         "fill": "#17181E",
+         "lineHeight": 1.1,
+         "opacity": 0.72,
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Origin",
+         "text": "Guji, Ethiopia",
+         "x": 64,
+         "y": 1048,
+         "width": 300,
+         "height": 100,
+         "fontFamily": "Archivo",
+         "fontSize": 38,
+         "fontWeight": 700,
+         "fill": "#17181E",
+         "lineHeight": 1.12,
+         "role": "body"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Process label",
+         "text": "Process",
+         "x": 400,
+         "y": 1010,
+         "width": 200,
+         "height": 30,
+         "fontFamily": "Archivo",
+         "fontSize": 24,
+         "fontWeight": 500,
+         "fill": "#17181E",
+         "lineHeight": 1.1,
+         "opacity": 0.72,
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Process",
+         "text": "Washed",
+         "x": 400,
+         "y": 1048,
+         "width": 200,
+         "height": 100,
+         "fontFamily": "Archivo",
+         "fontSize": 38,
+         "fontWeight": 700,
+         "fill": "#17181E",
+         "lineHeight": 1.12,
+         "role": "body"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Tastes like label",
+         "text": "Tastes like",
+         "x": 640,
+         "y": 1010,
+         "width": 380,
+         "height": 30,
+         "fontFamily": "Archivo",
+         "fontSize": 24,
+         "fontWeight": 500,
+         "fill": "#17181E",
+         "lineHeight": 1.1,
+         "opacity": 0.72,
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Tastes like",
+         "text": "Peach, jasmine, black tea",
+         "x": 640,
+         "y": 1048,
+         "width": 380,
+         "height": 100,
+         "fontFamily": "Archivo",
+         "fontSize": 38,
+         "fontWeight": 700,
+         "fill": "#17181E",
+         "lineHeight": 1.12,
+         "role": "body"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "line",
+         "name": "Rule low",
+         "x": 64,
+         "y": 1200,
+         "width": 952,
+         "height": 0,
+         "stroke": "#17181E",
+         "strokeWidth": 4
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Weight",
+         "text": "250 g whole bean",
+         "x": 64,
+         "y": 1232,
+         "width": 460,
+         "height": 44,
+         "fontFamily": "Archivo",
+         "fontSize": 32,
+         "fontWeight": 600,
+         "fill": "#17181E",
+         "lineHeight": 1.1,
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Roast date",
+         "text": "Roasted 2 December",
+         "x": 556,
+         "y": 1232,
+         "width": 460,
+         "height": 44,
+         "fontFamily": "Archivo",
+         "fontSize": 32,
+         "fontWeight": 600,
+         "fill": "#17181E",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       }
+      ]
+     },
+     "ms": 202
+    },
+    {
+     "tool": "inspect_design",
+     "args": {
+      "design_id": "dsn_m8blyw25m3"
+     },
+     "ms": 66
+    }
+   ],
+   "facts": [
+    "1080 x 1350",
+    "14 editable elements",
+    "inspection 100/100"
+   ],
+   "score": 100
+  },
+  {
+   "id": "festival-lineup",
+   "type": "graphic",
+   "title": "Festival line-up",
+   "kind": "Poster, 1200 x 1600",
+   "image": {
+    "src": "assets/festival-lineup.webp",
+    "width": 1200,
+    "height": 1600
+   },
+   "study": {
+    "server": "Inspo",
+    "call": "search_screens({ query: \"studio portfolio with oversized type\", macrostructure: \"portfolio-grid\" })",
+    "found": "A festival site whose navigation is a stack of flat colour bands, one colour per item, with heavy grotesk type.",
+    "took": "The idea that colour bands can be the whole layout. Here each band is one act."
+   },
+   "calls": [
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "poster",
+      "layout": "blank",
+      "dimensions": {
+       "width": 1200,
+       "height": 1600
+      },
+      "description": "Line-up poster for a three-day beach music festival",
+      "palette": [
+       "#FF4B2B",
+       "#2CC6FF"
+      ],
+      "dark": false,
+      "fonts": {
+       "display": "Archivo",
+       "body": "Archivo"
+      }
+     },
+     "ms": 221
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_1bxy67sj68",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Header",
+         "x": 0,
+         "y": 0,
+         "width": 1200,
+         "height": 140,
+         "fill": "#FF4B2B",
+         "role": "background"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Festival",
+         "text": "Low Tide",
+         "x": 40,
+         "y": 36,
+         "width": 500,
+         "height": 70,
+         "fontFamily": "Archivo",
+         "fontSize": 62,
+         "fontWeight": 800,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "role": "brand",
+         "letterSpacing": -0.02
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Where",
+         "text": "Praia de Moledo, 21 to 23 August",
+         "x": 560,
+         "y": 52,
+         "width": 596,
+         "height": 40,
+         "fontFamily": "Archivo",
+         "fontSize": 30,
+         "fontWeight": 600,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Salt Choir band",
+         "x": 0,
+         "y": 140,
+         "width": 1200,
+         "height": 264,
+         "fill": "#FF8AD8",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Salt Choir",
+         "text": "Salt Choir",
+         "x": 40,
+         "y": 174,
+         "width": 1120,
+         "height": 190,
+         "fontFamily": "Archivo",
+         "fontSize": 186,
+         "fontWeight": 800,
+         "fill": "#141414",
+         "lineHeight": 1,
+         "role": "headline",
+         "letterSpacing": -0.035
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Salt Choir time",
+         "text": "Friday, 22:30",
+         "x": 760,
+         "y": 354,
+         "width": 396,
+         "height": 36,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Nine Lakes band",
+         "x": 0,
+         "y": 404,
+         "width": 1200,
+         "height": 264,
+         "fill": "#4FD35A",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Nine Lakes",
+         "text": "Nine Lakes",
+         "x": 40,
+         "y": 438,
+         "width": 1120,
+         "height": 190,
+         "fontFamily": "Archivo",
+         "fontSize": 186,
+         "fontWeight": 800,
+         "fill": "#141414",
+         "lineHeight": 1,
+         "role": "body",
+         "letterSpacing": -0.035
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Nine Lakes time",
+         "text": "Friday, 00:15",
+         "x": 760,
+         "y": 618,
+         "width": 396,
+         "height": 36,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Ostra band",
+         "x": 0,
+         "y": 668,
+         "width": 1200,
+         "height": 264,
+         "fill": "#2CC6FF",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Ostra",
+         "text": "Ostra",
+         "x": 40,
+         "y": 702,
+         "width": 1120,
+         "height": 190,
+         "fontFamily": "Archivo",
+         "fontSize": 186,
+         "fontWeight": 800,
+         "fill": "#141414",
+         "lineHeight": 1,
+         "role": "body",
+         "letterSpacing": -0.035
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Ostra time",
+         "text": "Saturday, 21:00",
+         "x": 760,
+         "y": 882,
+         "width": 396,
+         "height": 36,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Vela Vela band",
+         "x": 0,
+         "y": 932,
+         "width": 1200,
+         "height": 264,
+         "fill": "#6B3226",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Vela Vela",
+         "text": "Vela Vela",
+         "x": 40,
+         "y": 966,
+         "width": 1120,
+         "height": 190,
+         "fontFamily": "Archivo",
+         "fontSize": 186,
+         "fontWeight": 800,
+         "fill": "#FFA9E3",
+         "lineHeight": 1,
+         "role": "body",
+         "letterSpacing": -0.035
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Vela Vela time",
+         "text": "Saturday, 23:30",
+         "x": 760,
+         "y": 1146,
+         "width": 396,
+         "height": 36,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#FFA9E3",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Dune FM band",
+         "x": 0,
+         "y": 1196,
+         "width": 1200,
+         "height": 264,
+         "fill": "#141414",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Dune FM",
+         "text": "Dune FM",
+         "x": 40,
+         "y": 1230,
+         "width": 1120,
+         "height": 190,
+         "fontFamily": "Archivo",
+         "fontSize": 186,
+         "fontWeight": 800,
+         "fill": "#FFFFFF",
+         "lineHeight": 1,
+         "role": "body",
+         "letterSpacing": -0.035
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Dune FM time",
+         "text": "Sunday, 20:00",
+         "x": 760,
+         "y": 1410,
+         "width": 396,
+         "height": 36,
+         "fontFamily": "Archivo",
+         "fontSize": 28,
+         "fontWeight": 600,
+         "fill": "#FFFFFF",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       }
+      ]
+     },
+     "ms": 254
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_1bxy67sj68",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Footer",
+         "x": 0,
+         "y": 1460,
+         "width": 1200,
+         "height": 140,
+         "fill": "#FF9A3D",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Offer",
+         "text": "Three days, two stages, one beach.",
+         "x": 40,
+         "y": 1506,
+         "width": 700,
+         "height": 50,
+         "fontFamily": "Archivo",
+         "fontSize": 38,
+         "fontWeight": 700,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "role": "subheadline"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Price",
+         "text": "Weekend pass €69",
+         "x": 760,
+         "y": 1510,
+         "width": 396,
+         "height": 44,
+         "fontFamily": "Archivo",
+         "fontSize": 34,
+         "fontWeight": 700,
+         "fill": "#141414",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "cta"
+        }
+       }
+      ]
+     },
+     "ms": 263
+    },
+    {
+     "tool": "inspect_design",
+     "args": {
+      "design_id": "dsn_1bxy67sj68"
+     },
+     "ms": 54
+    }
+   ],
+   "facts": [
+    "1200 x 1600",
+    "21 editable elements",
+    "inspection 100/100"
+   ],
+   "score": 100
+  },
+  {
+   "id": "record-sleeve",
+   "type": "graphic",
+   "title": "Record sleeve",
+   "kind": "Album cover, 1080 x 1080",
+   "image": {
+    "src": "assets/record-sleeve.webp",
+    "width": 1080,
+    "height": 1080
+   },
+   "study": {
+    "server": "Made Good Designs",
+    "call": "browse_inspiration_by_theme({ theme: \"geometric\" })",
+    "found": "Mid-century sleeves and posters built from two or three overlapping flat shapes, with small, quiet type in one corner.",
+    "took": "Overlap as the image: three circles, blended so the intersections make the extra colours."
+   },
+   "calls": [
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "instagram_square",
+      "layout": "blank",
+      "description": "Album cover for an ambient record",
+      "palette": [
+       "#FF6A4D",
+       "#9CC9FF"
+      ],
+      "dark": true,
+      "fonts": {
+       "display": "Syne",
+       "body": "DM Sans"
+      }
+     },
+     "ms": 162
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_jmfnz8gkkv",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Ground",
+         "x": 0,
+         "y": 0,
+         "width": 1080,
+         "height": 1080,
+         "fill": "#15233F",
+         "role": "background"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "ellipse",
+         "name": "Sun",
+         "role": "decoration",
+         "x": 170,
+         "y": 240,
+         "width": 520,
+         "height": 520,
+         "fill": "#FF6A4D"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "ellipse",
+         "name": "Moon",
+         "role": "decoration",
+         "x": 390,
+         "y": 240,
+         "width": 520,
+         "height": 520,
+         "fill": "#9CC9FF",
+         "blend": "screen",
+         "opacity": 0.85
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "ellipse",
+         "name": "Lake",
+         "role": "decoration",
+         "x": 280,
+         "y": 420,
+         "width": 520,
+         "height": 520,
+         "fill": "#F3EEE4",
+         "blend": "soft-light"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "pattern",
+         "name": "Grain",
+         "role": "decoration",
+         "pattern": "grain",
+         "x": 0,
+         "y": 0,
+         "width": 1080,
+         "height": 1080,
+         "color": "#FFFFFF",
+         "opacity": 0.1
+        }
+       }
+      ]
+     },
+     "ms": 1364
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_jmfnz8gkkv",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Artist",
+         "text": "Nine Lakes",
+         "x": 64,
+         "y": 60,
+         "width": 600,
+         "height": 80,
+         "fontFamily": "Syne",
+         "fontSize": 68,
+         "fontWeight": 700,
+         "fill": "#F3EEE4",
+         "lineHeight": 1,
+         "role": "headline",
+         "letterSpacing": -0.02
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Title",
+         "text": "Slow Weather",
+         "x": 64,
+         "y": 136,
+         "width": 600,
+         "height": 80,
+         "fontFamily": "Syne",
+         "fontSize": 68,
+         "fontWeight": 400,
+         "fill": "#9CC9FF",
+         "lineHeight": 1,
+         "role": "subheadline",
+         "letterSpacing": -0.02
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Label",
+         "text": "Low Tide Records",
+         "x": 64,
+         "y": 984,
+         "width": 400,
+         "height": 36,
+         "fontFamily": "DM Sans",
+         "fontSize": 26,
+         "fontWeight": 500,
+         "fill": "#F3EEE4",
+         "lineHeight": 1.1,
+         "role": "brand"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Catalogue",
+         "text": "LTR 031, 45 rpm",
+         "x": 616,
+         "y": 984,
+         "width": 400,
+         "height": 36,
+         "fontFamily": "DM Sans",
+         "fontSize": 26,
+         "fontWeight": 500,
+         "fill": "#F3EEE4",
+         "lineHeight": 1.1,
+         "align": "right",
+         "role": "label"
+        }
+       }
+      ]
+     },
+     "ms": 1524
+    },
+    {
+     "tool": "inspect_design",
+     "args": {
+      "design_id": "dsn_jmfnz8gkkv"
+     },
+     "ms": 238
+    }
+   ],
+   "facts": [
+    "1080 x 1080",
+    "9 editable elements",
+    "inspection 100/100"
+   ],
+   "score": 100
+  },
+  {
+   "id": "talk-card",
+   "type": "graphic",
+   "title": "Conference talk card",
+   "kind": "Social card, 1600 x 900",
+   "image": {
+    "src": "assets/talk-card.webp",
     "width": 1200,
     "height": 675
    },
-   "ms": 674,
+   "study": {
+    "server": "Inspo",
+    "call": "find_by_color({ hex: \"#D7FF3E\" })",
+    "found": "Sites that pair one loud highlighter colour with black use it as a surface, a full panel, rather than as an accent on buttons.",
+    "took": "The colour as a panel: half the card is lime, the type crosses the seam."
+   },
+   "calls": [
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "twitter_post",
+      "layout": "blank",
+      "description": "Announcement card for a conference talk",
+      "palette": [
+       "#D7FF3E",
+       "#101312"
+      ],
+      "dark": true,
+      "fonts": {
+       "display": "Bricolage Grotesque",
+       "body": "IBM Plex Mono"
+      }
+     },
+     "ms": 190
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_l52l153i63",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Ground",
+         "x": 0,
+         "y": 0,
+         "width": 1600,
+         "height": 900,
+         "fill": "#101312",
+         "role": "background"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Panel",
+         "x": 1040,
+         "y": 0,
+         "width": 560,
+         "height": 900,
+         "fill": "#D7FF3E",
+         "role": "decoration"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "pattern",
+         "name": "Grid",
+         "role": "decoration",
+         "pattern": "grid",
+         "x": 1040,
+         "y": 0,
+         "width": 560,
+         "height": 900,
+         "color": "#101312",
+         "scale": 56,
+         "weight": 1.5,
+         "opacity": 0.22
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "ellipse",
+         "name": "Disc",
+         "role": "decoration",
+         "x": 1130,
+         "y": 260,
+         "width": 380,
+         "height": 380,
+         "fill": "#101312"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Initials",
+         "text": "AO",
+         "x": 1130,
+         "y": 368,
+         "width": 380,
+         "height": 170,
+         "fontFamily": "Bricolage Grotesque",
+         "fontSize": 150,
+         "fontWeight": 700,
+         "fill": "#D7FF3E",
+         "lineHeight": 1,
+         "align": "center",
+         "role": "label",
+         "letterSpacing": -0.03
+        }
+       }
+      ]
+     },
+     "ms": 221
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_l52l153i63",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Event",
+         "text": "Agents Day Lagos",
+         "x": 80,
+         "y": 72,
+         "width": 600,
+         "height": 36,
+         "fontFamily": "IBM Plex Mono",
+         "fontSize": 28,
+         "fontWeight": 500,
+         "fill": "#D7FF3E",
+         "lineHeight": 1.1,
+         "role": "brand"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Title",
+         "text": "Your agent has taste now. Use it.",
+         "x": 80,
+         "y": 240,
+         "width": 900,
+         "height": 380,
+         "fontFamily": "Bricolage Grotesque",
+         "fontSize": 136,
+         "fontWeight": 700,
+         "fill": "#FFFFFF",
+         "lineHeight": 0.98,
+         "role": "headline",
+         "letterSpacing": -0.03
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "Speaker",
+         "text": "Ada Okonkwo, design engineer",
+         "x": 80,
+         "y": 716,
+         "width": 800,
+         "height": 44,
+         "fontFamily": "Bricolage Grotesque",
+         "fontSize": 38,
+         "fontWeight": 500,
+         "fill": "#FFFFFF",
+         "lineHeight": 1.1,
+         "role": "subheadline"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "text",
+         "name": "When",
+         "text": "14 May, 11:30, Hall B",
+         "x": 80,
+         "y": 776,
+         "width": 800,
+         "height": 36,
+         "fontFamily": "IBM Plex Mono",
+         "fontSize": 28,
+         "fontWeight": 400,
+         "fill": "#A9B3AE",
+         "lineHeight": 1.1,
+         "role": "label"
+        }
+       }
+      ]
+     },
+     "ms": 290
+    },
+    {
+     "tool": "inspect_design",
+     "args": {
+      "design_id": "dsn_l52l153i63"
+     },
+     "ms": 46
+    }
+   ],
    "facts": [
     "1600 x 900",
-    "4 editable elements",
-    "layout: logo:arcs",
-    "theme: porcelain"
-   ]
+    "9 editable elements",
+    "inspection 99/100"
+   ],
+   "score": 99
   },
   {
-   "id": "banner",
-   "kind": "graphic",
-   "title": "Web banner",
-   "tool": "create_banner",
-   "args": {
-    "description": "Summer sale banner for Solstice outdoor gear",
-    "style": "sport energy",
-    "content": {
-     "headline": "Summer sale: up to 40% off",
-     "cta": "Shop now",
-     "brand": "Solstice"
+   "id": "coffee-bag-huila",
+   "type": "graphic",
+   "title": "Same label, Huila, Colombia",
+   "kind": "One edit call on the label above",
+   "image": {
+    "src": "assets/coffee-bag-huila.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "calls": [
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_w93zccm9ql",
+      "operations": [
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Ground"
+        },
+        "props": {
+         "fill": "#2B59C3"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Sun"
+        },
+        "props": {
+         "fill": "#F2B632"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "type": "text"
+        },
+        "props": {
+         "fill": "#FFFFFF"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "type": "line"
+        },
+        "props": {
+         "stroke": "#FFFFFF"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Origin"
+        },
+        "props": {
+         "text": "Huila, Colombia"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Process"
+        },
+        "props": {
+         "text": "Honey"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Tastes like"
+        },
+        "props": {
+         "text": "Red apple, caramel, cocoa"
+        }
+       }
+      ]
+     },
+     "ms": 232
     }
-   },
-   "image": {
-    "src": "assets/banner.webp",
-    "width": 1200,
-    "height": 400
-   },
-   "ms": 388,
+   ],
    "facts": [
-    "1500 x 500",
-    "53 editable elements",
-    "layout: wide",
-    "theme: stadium"
-   ]
+    "1 call",
+    "7 operations",
+    "inspection 100/100"
+   ],
+   "score": 100
   },
   {
-   "id": "advertisement",
-   "kind": "graphic",
-   "title": "Advertisement",
-   "tool": "create_advertisement",
-   "args": {
-    "description": "Launch ad for Aurum, a private members card",
-    "style": "luxury gold",
-    "content": {
-     "headline": "Membership has its moments",
-     "subheadline": "Aurum opens doors in 140 cities.",
-     "cta": "Request an invitation",
-     "brand": "Aurum"
+   "id": "coffee-bag-nyeri",
+   "type": "graphic",
+   "title": "Same label, Nyeri, Kenya",
+   "kind": "One edit call on the label above",
+   "image": {
+    "src": "assets/coffee-bag-nyeri.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "calls": [
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_7yfqpkjqkw",
+      "operations": [
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Ground"
+        },
+        "props": {
+         "fill": "#F1E9DC"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Sun"
+        },
+        "props": {
+         "fill": "#17181E"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "type": "text"
+        },
+        "props": {
+         "fill": "#17181E"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "type": "line"
+        },
+        "props": {
+         "stroke": "#17181E"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Origin"
+        },
+        "props": {
+         "text": "Nyeri, Kenya"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Process"
+        },
+        "props": {
+         "text": "Washed"
+        }
+       },
+       {
+        "op": "update_element",
+        "where": {
+         "name": "Tastes like"
+        },
+        "props": {
+         "text": "Blackcurrant, lime, brown sugar"
+        }
+       }
+      ]
+     },
+     "ms": 198
     }
-   },
-   "image": {
-    "src": "assets/advertisement.webp",
-    "width": 1200,
-    "height": 628
-   },
-   "ms": 225,
+   ],
    "facts": [
-    "1200 x 628",
-    "8 editable elements",
-    "layout: editorial",
-    "theme: obsidian-gold"
-   ]
+    "1 call",
+    "7 operations",
+    "inspection 100/100"
+   ],
+   "score": 100
   },
   {
-   "id": "slide",
-   "kind": "graphic",
-   "title": "Presentation slide",
-   "tool": "create_presentation_slide",
-   "args": {
-    "title": "Q3 in three numbers",
-    "bullets": [
-     "Revenue grew 38%",
-     "Net retention reached 124%",
-     "Payback fell to 9 months"
-    ],
-    "stat": "38%",
-    "brand": "Northwind",
-    "style": "swiss poster"
-   },
+   "id": "coffee-shelf",
+   "type": "graphic",
+   "title": "Product shot",
+   "kind": "Built from the three label renders",
    "image": {
-    "src": "assets/slide.webp",
+    "src": "assets/coffee-shelf.webp",
     "width": 1200,
-    "height": 675
+    "height": 900
    },
-   "ms": 232,
-   "facts": [
-    "1920 x 1080",
-    "11 editable elements",
-    "layout: slide",
-    "theme: swiss-red"
-   ]
-  },
-  {
-   "id": "illustration",
-   "kind": "graphic",
-   "title": "Illustration",
-   "tool": "create_illustration",
-   "args": {
-    "description": "Calm abstract landscape at dusk for a wellness app",
-    "style": "organic wellness",
-    "dimensions": {
-     "width": 1600,
-     "height": 1000
+   "calls": [
+    {
+     "tool": "import_asset",
+     "args": {
+      "path": "(render of the huila label)",
+      "name": "Kiln huila label"
+     },
+     "ms": 34
+    },
+    {
+     "tool": "import_asset",
+     "args": {
+      "path": "(render of the guji label)",
+      "name": "Kiln guji label"
+     },
+     "ms": 36
+    },
+    {
+     "tool": "import_asset",
+     "args": {
+      "path": "(render of the nyeri label)",
+      "name": "Kiln nyeri label"
+     },
+     "ms": 33
+    },
+    {
+     "tool": "create_graphic",
+     "args": {
+      "type": "custom",
+      "layout": "blank",
+      "dimensions": {
+       "width": 1600,
+       "height": 1200
+      },
+      "description": "Three coffee bags on a dark shelf",
+      "palette": [
+       "#D8412F",
+       "#F2B632"
+      ],
+      "dark": true
+     },
+     "ms": 198
+    },
+    {
+     "tool": "edit_graphic",
+     "args": {
+      "design_id": "dsn_c2etwp3flc",
+      "operations": [
+       {
+        "op": "add_element",
+        "element": {
+         "type": "rect",
+         "name": "Shelf",
+         "role": "background",
+         "x": 0,
+         "y": 0,
+         "width": 1600,
+         "height": 1200,
+         "fill": "#17181E"
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "image",
+         "name": "Bag 1",
+         "role": "image",
+         "src": "ast_35994e833062c98a",
+         "x": 120,
+         "y": 330,
+         "width": 440,
+         "height": 550,
+         "fit": "cover",
+         "rotation": -7,
+         "radius": 10,
+         "shadow": {
+          "x": 0,
+          "y": 30,
+          "blur": 60,
+          "color": "#000000",
+          "opacity": 0.45
+         }
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "image",
+         "name": "Bag 3",
+         "role": "image",
+         "src": "ast_6ad506ce7f87d7de",
+         "x": 1040,
+         "y": 330,
+         "width": 440,
+         "height": 550,
+         "fit": "cover",
+         "rotation": 7,
+         "radius": 10,
+         "shadow": {
+          "x": 0,
+          "y": 30,
+          "blur": 60,
+          "color": "#000000",
+          "opacity": 0.45
+         }
+        }
+       },
+       {
+        "op": "add_element",
+        "element": {
+         "type": "image",
+         "name": "Bag 2",
+         "role": "image",
+         "src": "ast_f9790e1a52bb2f2c",
+         "x": 540,
+         "y": 250,
+         "width": 520,
+         "height": 650,
+         "fit": "cover",
+         "rotation": 0,
+         "radius": 10,
+         "shadow": {
+          "x": 0,
+          "y": 30,
+          "blur": 60,
+          "color": "#000000",
+          "opacity": 0.45
+         }
+        }
+       }
+      ]
+     },
+     "ms": 2181
     }
-   },
-   "image": {
-    "src": "assets/illustration.webp",
-    "width": 1200,
-    "height": 750
-   },
-   "ms": 482,
+   ],
    "facts": [
-    "1600 x 1000",
-    "8 editable elements",
-    "layout: art:landscape",
-    "theme: forest-calm"
+    "1600 x 1200",
+    "uses three earlier renders as assets"
    ]
   },
   {
-   "id": "landing-page",
-   "kind": "ui",
-   "title": "SaaS landing page",
-   "tool": "create_ui_design",
-   "args": {
-    "type": "landing_page",
-    "description": "A premium SaaS landing page for an AI analytics product",
-    "style": "minimal, editorial, sophisticated",
-    "sections": [
-     "hero",
-     "features",
-     "testimonials",
-     "pricing",
-     "faq",
-     "footer"
-    ],
-    "responsive": true,
-    "brand": "Lumen"
-   },
+   "id": "store",
+   "type": "ui",
+   "title": "Coffee store",
+   "kind": "Web page, responsive",
    "image": {
-    "src": "assets/landing-page.webp",
+    "src": "assets/store.webp",
     "width": 1440,
-    "height": 4246
+    "height": 3575
    },
-   "ms": 6076,
+   "study": {
+    "server": "Inspo",
+    "call": "recommend({ brief: \"Online shop for a small coffee roaster. The bags are the heroes.\" })",
+    "found": "Small-brand shops that work put the product at near life size in the first screen and keep the page to three or four sections.",
+    "took": "A split hero with the bag itself, then the three coffees, then one short story. No feature grid, no pricing table."
+   },
+   "calls": [
+    {
+     "tool": "create_ui_design",
+     "args": {
+      "type": "ecommerce_website",
+      "brand": "Kiln",
+      "description": "Online shop for Kiln, a small coffee roaster in Porto",
+      "dark": false,
+      "palette": [
+       "#C9371F",
+       "#F2B632"
+      ],
+      "fonts": {
+       "display": "Unbounded",
+       "body": "Archivo"
+      },
+      "sections": [
+       "nav",
+       "hero",
+       "products",
+       "content",
+       "testimonials",
+       "cta",
+       "footer"
+      ],
+      "content": {
+       "nav": {
+        "links": [
+         {
+          "label": "Coffee"
+         },
+         {
+          "label": "Subscriptions"
+         },
+         {
+          "label": "Our roastery"
+         }
+        ],
+        "cta": {
+         "label": "Shop coffee"
+        },
+        "secondaryCta": {
+         "label": "Sign in"
+        }
+       },
+       "hero": {
+        "variant": "split",
+        "note": "This week: Guji, Huila and Nyeri",
+        "headline": "Roasted Monday, at your door by Thursday",
+        "text": "Three single-origin coffees, roasted in small batches in Porto and sent out the same week.",
+        "primary": {
+         "label": "Shop this week's roast"
+        },
+        "secondary": {
+         "label": "How subscriptions work"
+        },
+        "proof": [
+         "Free delivery in Portugal and Spain",
+         "Pause or cancel any time"
+        ],
+        "image": "data:image/webp;base64... (render of the label, 11 KB)"
+       },
+       "products": {
+        "title": "On the roaster this week",
+        "text": "Every bag is 250 g of whole beans. We grind on request.",
+        "items": [
+         {
+          "name": "Guji, Ethiopia",
+          "price": "€14",
+          "tag": "Washed",
+          "meta": "Peach, jasmine, black tea",
+          "image": "data:image/webp;base64... (render of the label, 13 KB)"
+         },
+         {
+          "name": "Huila, Colombia",
+          "price": "€13",
+          "tag": "Honey",
+          "meta": "Red apple, caramel, cocoa",
+          "image": "data:image/webp;base64... (render of the label, 13 KB)"
+         },
+         {
+          "name": "Nyeri, Kenya",
+          "price": "€15",
+          "tag": "Washed",
+          "meta": "Blackcurrant, lime, brown sugar",
+          "image": "data:image/webp;base64... (render of the label, 11 KB)"
+         }
+        ]
+       },
+       "content": {
+        "title": "A kiln, a drum roaster and four people",
+        "paragraphs": [
+         "We started in a former tile workshop in Bonfim. The kiln is still in the corner, which is where the name comes from.",
+         "We buy from the same six farms every year and pay them before the harvest, so they can plan and we get first pick."
+        ],
+        "visual": "arcs",
+        "action": {
+         "label": "Visit the roastery"
+        }
+       },
+       "testimonials": {
+        "title": "From people who drink it",
+        "items": [
+         {
+          "quote": "The Guji tastes like someone squeezed a peach into my cup. I have stopped buying anything else.",
+          "name": "Inês Carvalho",
+          "role": "Subscriber since 2024"
+         },
+         {
+          "quote": "It arrives three days after roasting, every time. That is the whole reason I subscribed.",
+          "name": "Tomás Reyes",
+          "role": "Home brewer, Madrid"
+         },
+         {
+          "quote": "We switched the café to Kiln and regulars noticed in the first week.",
+          "name": "Marta Lopes",
+          "role": "Owner, Café Aurora"
+         }
+        ]
+       },
+       "cta": {
+        "title": "Fresh coffee every two weeks",
+        "text": "Pick a coffee or let us choose. From €12 a bag, delivery included.",
+        "primary": {
+         "label": "Start a subscription"
+        },
+        "secondary": {
+         "label": "Buy one bag first"
+        }
+       },
+       "footer": {
+        "tagline": "Coffee roasters, Porto.",
+        "columns": [
+         {
+          "title": "Shop",
+          "links": [
+           "This week's coffee",
+           "Subscriptions",
+           "Taster box",
+           "Gift cards"
+          ]
+         },
+         {
+          "title": "Help",
+          "links": [
+           "Delivery",
+           "Brewing guides",
+           "Wholesale",
+           "Contact"
+          ]
+         },
+         {
+          "title": "Kiln",
+          "links": [
+           "Our roastery",
+           "The farms",
+           "Journal"
+          ]
+         }
+        ],
+        "legal": "© 2026 Kiln Coffee Roasters"
+       }
+      }
+     },
+     "ms": 5356
+    }
+   ],
    "facts": [
     "1 screen",
     "7 blocks",
-    "theme: porcelain",
-    "exports to React + Tailwind"
-   ]
+    "exports to React + Tailwind",
+    "inspection 94/100"
+   ],
+   "score": 94
   },
   {
-   "id": "dashboard",
-   "kind": "ui",
-   "title": "Analytics dashboard",
-   "tool": "create_dashboard_design",
-   "args": {
-    "description": "Analytics dashboard for a SaaS product",
-    "variant": "analytics",
-    "brand": "Lumen"
-   },
+   "id": "box-office",
+   "type": "ui",
+   "title": "Festival box office",
+   "kind": "Dashboard",
    "image": {
-    "src": "assets/dashboard.webp",
+    "src": "assets/box-office.webp",
     "width": 1440,
-    "height": 1214
+    "height": 1178
    },
-   "ms": 1897,
+   "study": {
+    "server": "Inspo",
+    "call": "search_screens({ query: \"ticketing or events dashboard, dense, operational\" })",
+    "found": "Operational dashboards keep colour for status only and lead with the numbers someone checks every morning.",
+    "took": "Four numbers first, sales over time second, the table of ticket types third. The festival orange appears only where something needs attention."
+   },
+   "calls": [
+    {
+     "tool": "create_dashboard_design",
+     "args": {
+      "brand": "Low Tide",
+      "description": "Ticket sales dashboard for the Low Tide music festival",
+      "variant": "analytics",
+      "dark": false,
+      "palette": [
+       "#CF3A17",
+       "#141414"
+      ],
+      "fonts": {
+       "display": "Archivo",
+       "body": "Archivo"
+      },
+      "content": {
+       "shell": {
+        "title": "Box office",
+        "subtitle": "38 days until gates open",
+        "nav": [
+         {
+          "label": "Box office",
+          "icon": "layout-dashboard",
+          "active": true
+         },
+         {
+          "label": "Orders",
+          "icon": "receipt",
+          "badge": "12"
+         },
+         {
+          "label": "Line-up",
+          "icon": "music"
+         },
+         {
+          "label": "Guests",
+          "icon": "users"
+         },
+         {
+          "label": "Payouts",
+          "icon": "wallet"
+         }
+        ],
+        "user": {
+         "name": "Rita Sousa",
+         "role": "Festival director"
+        },
+        "actions": [
+         {
+          "label": "Export",
+          "icon": "download"
+         },
+         {
+          "label": "Release tickets",
+          "icon": "plus",
+          "primary": true
+         }
+        ],
+        "searchPlaceholder": "Search orders or guests"
+       },
+       "d.kpis": {
+        "items": [
+         {
+          "label": "Tickets sold",
+          "value": "8,412",
+          "delta": "+312 this week",
+          "trend": "up",
+          "spark": [
+           3,
+           4,
+           4,
+           5,
+           7,
+           8,
+           9,
+           12
+          ]
+         },
+         {
+          "label": "Revenue",
+          "value": "€541,880",
+          "delta": "+6.1%",
+          "trend": "up",
+          "spark": [
+           20,
+           24,
+           26,
+           30,
+           41,
+           45,
+           50,
+           58
+          ]
+         },
+         {
+          "label": "Capacity left",
+          "value": "1,588",
+          "delta": "84% sold",
+          "trend": "flat",
+          "spark": [
+           60,
+           52,
+           47,
+           40,
+           33,
+           27,
+           21,
+           16
+          ]
+         },
+         {
+          "label": "Refund requests",
+          "value": "23",
+          "delta": "+9 since Monday",
+          "trend": "down",
+          "spark": [
+           1,
+           1,
+           2,
+           2,
+           2,
+           4,
+           6,
+           9
+          ]
+         }
+        ]
+       },
+       "d.chart": {
+        "title": "Tickets sold per week",
+        "subtitle": "The jump in week 6 is the line-up announcement",
+        "kind": "bar",
+        "labels": [
+         "W1",
+         "W2",
+         "W3",
+         "W4",
+         "W5",
+         "W6",
+         "W7",
+         "W8",
+         "W9",
+         "W10"
+        ],
+        "series": [
+         {
+          "name": "Weekend pass",
+          "data": [
+           310,
+           280,
+           240,
+           260,
+           300,
+           1240,
+           980,
+           720,
+           610,
+           540
+          ]
+         },
+         {
+          "name": "Day ticket",
+          "data": [
+           90,
+           110,
+           100,
+           120,
+           150,
+           520,
+           460,
+           400,
+           380,
+           392
+          ]
+         }
+        ]
+       },
+       "d.donut": {
+        "title": "Who is coming",
+        "subtitle": "By ticket type",
+        "total": "8,412",
+        "totalLabel": "tickets",
+        "segments": [
+         {
+          "label": "Weekend pass",
+          "value": 5480
+         },
+         {
+          "label": "Saturday",
+          "value": 1620
+         },
+         {
+          "label": "Friday",
+          "value": 790
+         },
+         {
+          "label": "Sunday",
+          "value": 522
+         }
+        ]
+       },
+       "d.table": {
+        "title": "Ticket types",
+        "action": "Edit prices",
+        "columns": [
+         {
+          "key": "type",
+          "label": "Ticket",
+          "kind": "strong"
+         },
+         {
+          "key": "price",
+          "label": "Price",
+          "align": "right"
+         },
+         {
+          "key": "sold",
+          "label": "Sold",
+          "align": "right"
+         },
+         {
+          "key": "left",
+          "label": "Left",
+          "align": "right"
+         },
+         {
+          "key": "status",
+          "label": "Status",
+          "kind": "status"
+         }
+        ],
+        "rows": [
+         {
+          "type": "Weekend pass",
+          "price": "€69",
+          "sold": "5,480",
+          "left": "520",
+          "status": "Selling"
+         },
+         {
+          "type": "Saturday",
+          "price": "€35",
+          "sold": "1,620",
+          "left": "180",
+          "status": "Almost gone"
+         },
+         {
+          "type": "Friday",
+          "price": "€29",
+          "sold": "790",
+          "left": "410",
+          "status": "Selling"
+         },
+         {
+          "type": "Sunday",
+          "price": "€29",
+          "sold": "522",
+          "left": "478",
+          "status": "Slow"
+         },
+         {
+          "type": "Camping add-on",
+          "price": "€18",
+          "sold": "1,204",
+          "left": "0",
+          "status": "Sold out"
+         }
+        ]
+       },
+       "d.activity": {
+        "title": "Today",
+        "items": [
+         {
+          "title": "42 weekend passes sold",
+          "text": "After the Salt Choir post",
+          "time": "10 min ago",
+          "icon": "ticket"
+         },
+         {
+          "title": "Refund approved",
+          "text": "Order 20418, 2 day tickets",
+          "time": "1 h ago",
+          "icon": "rotate-ccw"
+         },
+         {
+          "title": "Saturday is 90% sold",
+          "text": "Consider releasing the held 150",
+          "time": "3 h ago",
+          "icon": "alert-triangle"
+         },
+         {
+          "title": "Payout sent",
+          "text": "€48,200 to the festival account",
+          "time": "Yesterday",
+          "icon": "wallet"
+         }
+        ]
+       }
+      }
+     },
+     "ms": 1988
+    }
+   ],
    "facts": [
     "1 screen",
     "5 blocks",
-    "theme: porcelain",
-    "exports to React + Tailwind"
-   ]
+    "exports to React + Tailwind",
+    "inspection 100/100"
+   ],
+   "score": 100
   },
   {
-   "id": "mobile-app",
-   "kind": "ui",
-   "title": "Banking app, ten screens",
-   "tool": "create_mobile_app_design",
-   "args": {
-    "description": "A banking application",
-    "brand": "Kite",
-    "style": "fintech trust",
-    "palette": [
-     "#0B5FFF",
-     "#FFB020"
-    ],
-    "screens": [
-     "Onboarding",
-     "Login",
-     "Registration",
-     "Home dashboard",
-     "Transaction history",
-     "Transaction details",
-     "Cards",
-     "Transfers",
-     "Profile",
-     "Settings"
-    ]
-   },
+   "id": "coffee-app",
+   "type": "ui",
+   "title": "Coffee app, six screens",
+   "kind": "Mobile app",
    "image": {
-    "src": "assets/mobile-app.webp",
+    "src": "assets/coffee-app.webp",
     "width": 1440,
     "height": 1214
    },
-   "ms": 2662,
+   "study": {
+    "server": "Inspo",
+    "call": "find_components({ component: \"product-grid\", platform: \"mobile\" })",
+    "found": "Shopping apps for a handful of products skip categories and search results and open straight on the products.",
+    "took": "The shop tab is the three bags. The label art carries over from the packaging, so the app needs no other imagery."
+   },
+   "calls": [
+    {
+     "tool": "create_mobile_app_design",
+     "args": {
+      "brand": "Kiln",
+      "description": "A shop app for Kiln coffee roasters: browse the three coffees, order a bag, manage a subscription",
+      "style": "bold, warm, playful",
+      "dark": false,
+      "palette": [
+       "#C9371F",
+       "#F2B632"
+      ],
+      "fonts": {
+       "display": "Unbounded",
+       "body": "Archivo"
+      },
+      "screens": [
+       "Onboarding",
+       "Login",
+       "Home",
+       "Cart",
+       "Profile",
+       "Settings"
+      ],
+      "content": {
+       "cart": {
+        "m.header": {
+         "title": "Your bag"
+        },
+        "m.list": {
+         "items": [
+          {
+           "title": "Guji, Ethiopia",
+           "subtitle": "250 g, whole bean",
+           "value": "€14.00"
+          },
+          {
+           "title": "Nyeri, Kenya",
+           "subtitle": "250 g, ground for filter",
+           "value": "€15.00"
+          },
+          {
+           "title": "Taster box",
+           "subtitle": "3 x 250 g",
+           "value": "€36.00"
+          }
+         ]
+        },
+        "m.banner": {
+         "title": "Delivery is on us",
+         "text": "Orders over €30 ship free in Portugal and Spain.",
+         "icon": "truck"
+        },
+        "m.detail": {
+         "rows": [
+          {
+           "label": "Subtotal",
+           "value": "€65.00"
+          },
+          {
+           "label": "Delivery",
+           "value": "Free"
+          },
+          {
+           "label": "Total",
+           "value": "€65.00"
+          }
+         ]
+        },
+        "m.button": {
+         "label": "Pay €65.00"
+        }
+       },
+       "profile": {
+        "m.profile": {
+         "name": "Inês Carvalho",
+         "detail": "Subscriber since 2024",
+         "stats": [
+          {
+           "label": "Bags",
+           "value": "41"
+          },
+          {
+           "label": "Next roast",
+           "value": "Mon"
+          },
+          {
+           "label": "Saved",
+           "value": "€58"
+          }
+         ]
+        }
+       },
+       "onboarding": {
+        "m.onboarding": {
+         "title": "Coffee, three days from the roaster",
+         "text": "Order a bag or set up a delivery every two weeks.",
+         "image": "data:image/webp;base64... (render of the label, 13 KB)",
+         "primary": "Get started",
+         "secondary": "I have an account"
+        }
+       },
+       "home": {
+        "m.header": {
+         "title": "This week",
+         "subtitle": "Roasted on Monday 30 November",
+         "large": true
+        },
+        "m.search": {
+         "placeholder": "Search coffees"
+        },
+        "m.chips": {
+         "options": [
+          "All",
+          "Filter",
+          "Espresso",
+          "Decaf"
+         ]
+        },
+        "m.products": {
+         "items": [
+          {
+           "name": "Guji, Ethiopia",
+           "price": "€14",
+           "meta": "Peach, jasmine",
+           "image": "data:image/webp;base64... (render of the label, 13 KB)"
+          },
+          {
+           "name": "Huila, Colombia",
+           "price": "€13",
+           "meta": "Apple, caramel",
+           "image": "data:image/webp;base64... (render of the label, 13 KB)"
+          },
+          {
+           "name": "Nyeri, Kenya",
+           "price": "€15",
+           "meta": "Blackcurrant, lime",
+           "image": "data:image/webp;base64... (render of the label, 11 KB)"
+          },
+          {
+           "name": "Taster box",
+           "price": "€36",
+           "meta": "All three, 3 x 250 g",
+           "image": "data:image/webp;base64... (render of the label, 13 KB)"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "ms": 2334
+    }
+   ],
    "facts": [
-    "10 screens",
-    "27 blocks",
-    "theme: ocean-fintech+custom",
-    "exports to React + Tailwind"
-   ]
+    "6 screens",
+    "17 blocks",
+    "exports to React + Tailwind",
+    "inspection 94/100"
+   ],
+   "score": 94
   }
  ],
+ "storeMobile": {
+  "src": "assets/store-mobile.webp",
+  "width": 780,
+  "height": 9906
+ },
  "inspection": {
   "broke": [
    {
     "op": "update_element",
-    "id": "el_ls1uenn334",
+    "id": "el_uj20x9ar9i",
     "props": {
-     "fill": "#0A0F1F"
+     "fill": "#D9CFB8"
     }
    },
    {
     "op": "transform_element",
-    "id": "el_ls1uenn334",
-    "x": 700
+    "id": "el_06ky4xdgby",
+    "x": 1010
    }
   ],
   "before": {
-   "score": 64,
+   "score": 69,
    "passed": false,
    "image": {
     "src": "assets/inspect-before.webp",
     "width": 720,
-    "height": 900
+    "height": 960
    },
    "issues": [
     {
+     "code": "low_contrast",
+     "severity": "error",
+     "message": "subheadline \"Thirty-six views of one mountain…\" has a contrast ratio of 1.15:1 against its background (#e8ddc6); WCAG AA needs 3:1.",
+     "elementId": "el_uj20x9ar9i",
+     "fix": [
+      {
+       "op": "update_element",
+       "id": "el_uj20x9ar9i",
+       "props": {
+        "fill": "#7c735e"
+       }
+      }
+     ]
+    },
+    {
      "code": "out_of_bounds",
      "severity": "error",
-     "message": "subheadline \"Lumen 3 turns raw product data i…\" extends 238px outside the artboard and will be clipped.",
-     "elementId": "el_ls1uenn334",
+     "message": "body \"92 woodblock prints\nOpen daily, …\" extends 120px outside the artboard and will be clipped.",
+     "elementId": "el_06ky4xdgby",
      "fix": [
       {
        "op": "transform_element",
-       "id": "el_ls1uenn334",
-       "dx": -619,
+       "id": "el_06ky4xdgby",
+       "dx": -180,
        "dy": 0
-      }
-     ]
-    },
-    {
-     "code": "low_contrast",
-     "severity": "error",
-     "message": "subheadline \"Lumen 3 turns raw product data i…\" has a contrast ratio of 1:1 against its background (#0a0f1f); WCAG AA needs 4.5:1.",
-     "elementId": "el_ls1uenn334",
-     "fix": [
-      {
-       "op": "update_element",
-       "id": "el_ls1uenn334",
-       "props": {
-        "fill": "#7f879c"
-       }
-      }
-     ]
-    },
-    {
-     "code": "low_contrast",
-     "severity": "warning",
-     "message": "eyebrow \"New release\" has a contrast ratio of 3.67:1 against its background (#2c458f); WCAG AA needs 4.5:1.",
-     "elementId": "el_qarf7fnzt5",
-     "fix": [
-      {
-       "op": "update_element",
-       "id": "el_qarf7fnzt5",
-       "props": {
-        "fill": "#b9c6e8"
-       }
       }
      ]
     }
    ]
   },
   "after": {
-   "score": 100,
+   "score": 99,
    "passed": true,
    "image": {
     "src": "assets/inspect-after.webp",
     "width": 720,
-    "height": 900
+    "height": 960
    },
-   "applied": 3,
+   "applied": 2,
    "errors": 0
   }
  },
@@ -582,15 +3111,15 @@ window.ADI_DEMO = {
    "src/components/icons.ts",
    "src/components/primitives.tsx",
    "src/components/web.tsx",
-   "src/content/landing-page-page.ts",
+   "src/content/ecommerce-website-page.ts",
    "src/index.css",
    "src/main.tsx",
-   "src/screens/LandingPagePage.tsx",
+   "src/screens/EcommerceWebsitePage.tsx",
    "tsconfig.json",
    "vite.config.ts"
   ],
-  "sample": "src/screens/LandingPagePage.tsx",
-  "source": "import { Faq, Features, Footer, Hero, Nav, Pricing, Testimonials } from '../components/web';\nimport * as content from '../content/landing-page-page';\n\n/** Landing Page: generated by ADI. Edit copy and data in src/content/landing-page-page.ts. */\nexport default function LandingPagePage() {\n  return (\n    <div className=\"min-h-screen bg-bg font-sans text-ink antialiased\">\n      <Nav {...content.nav} />\n      <Hero {...content.hero} />\n      <Features {...content.features} />\n      <Testimonials {...content.testimonials} />\n      <Pricing {...content.pricing} />\n      <Faq {...content.faq} />\n      <Footer {...content.footer} />\n    </div>\n  );\n}\n"
+  "sample": "src/screens/EcommerceWebsitePage.tsx",
+  "source": "import { Content, Cta, Footer, Hero, Nav, ProductGrid, Testimonials } from '../components/web';\nimport * as content from '../content/ecommerce-website-page';\n\n/** Ecommerce Website: generated by ADI. Edit copy and data in src/content/ecommerce-website-page.ts. */\nexport default function EcommerceWebsitePage() {\n  return (\n    <div className=\"min-h-screen bg-bg font-sans text-ink antialiased\">\n      <Nav {...content.nav} />\n      <Hero {...content.hero} />\n      <ProductGrid {...content.productGrid} />\n      <Content {...content.content} />\n      <Testimonials {...content.testimonials} />\n      <Cta {...content.cta} />\n      <Footer {...content.footer} />\n    </div>\n  );\n}\n"
  },
  "tools": [
   {

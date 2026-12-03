@@ -73,7 +73,7 @@ describe('composition', () => {
   it('produces editable roles and keeps every text inside the artboard for all types and layouts', async () => {
     const briefs = [
       ...Object.keys(GRAPHIC_TYPES).filter((t) => t !== 'logo' && t !== 'illustration').map((type) => ({ type })),
-      ...Object.keys(RECIPES).filter((l) => l !== 'slide').map((layout) => ({ layout, ...(layout === 'stat' ? { content: { ...content, stat: '40% OFF' } } : {}) })),
+      ...Object.keys(RECIPES).filter((l) => l !== 'slide' && l !== 'blank').map((layout) => ({ layout, ...(layout === 'stat' ? { content: { ...content, stat: '40% OFF' } } : {}) })),
       ...['luxury gold', 'playful vibrant', 'organic wellness', 'swiss poster', 'retro vintage', 'sport energy'].map((style) => ({ style })),
       ...[1, 2, 3, 4, 5].map((variant) => ({ variant })),
       { dimensions: { width: 320, height: 1200 } }, { dimensions: { width: 3000, height: 400 } },
@@ -288,5 +288,28 @@ describe('graphic inspection', () => {
     expect(after).not.toContain('out_of_bounds');
     expect(after).not.toContain('low_contrast');
     expect(after).not.toContain('text_too_small');
+  });
+});
+
+describe('art-directed compositions', () => {
+  it('opens a blank artboard that the agent fills element by element', () => {
+    const { doc, notes } = composeGraphic({ type: 'poster', layout: 'blank', dimensions: { width: 1200, height: 1600 }, palette: ['#17324F', '#E8DDC6'] });
+    expect(doc.artboards[0].elements).toHaveLength(0);
+    expect(notes.join(' ')).toContain('add_element');
+    const next = applyGraphicOps(doc, [
+      { op: 'add_element', element: { type: 'rect', name: 'Paper', role: 'background', x: 0, y: 0, width: 1200, height: 1600, fill: '#E8DDC6' } },
+      { op: 'add_element', element: { type: 'text', name: 'Name', role: 'headline', text: 'Hokusai', x: 60, y: 138, width: 1080, height: 350, fontFamily: 'Anton', fontSize: 344, fill: '#17324F', letterSpacing: -0.01 } },
+    ] as never).doc;
+    expect(next.artboards[0].elements.map((e) => e.name)).toEqual(['Paper', 'Name']);
+    expect(artboardToSvg(next.artboards[0])).toContain('fill="#17324f"');
+  });
+
+  it('rejects letter spacing given in pixels instead of em, with the fix in the hint', () => {
+    const { doc } = composeGraphic({ layout: 'blank' });
+    const add = (letterSpacing: number) => applyGraphicOps(doc, [{ op: 'add_element', element: { type: 'text', text: 'Kiln', x: 0, y: 0, fontSize: 200, letterSpacing } }] as never);
+    expect(() => add(-4)).toThrow(/letterSpacing/);
+    try { add(-4); } catch (e) { expect((e as { hint?: string }).hint).toContain('em'); }
+    const ok = add(-0.03).doc;
+    expect(() => applyGraphicOps(ok, [{ op: 'update_element', where: { type: 'text' }, props: { letterSpacing: 12 } }] as never)).toThrow(/letterSpacing/);
   });
 });

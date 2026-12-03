@@ -57,7 +57,7 @@ claude mcp add --transport http mgd https://madegooddesigns.com/inspiration/mcp
 | A type direction (grotesk, serif display, mono) | `fonts: { display, body }` | Only the bundled families can be set (`search_assets` with `kind: "font"` lists them). Choose the nearest bundled face in the same class. An unknown family is reported in `notes` and replaced. |
 | A page structure (which sections, in which order) | `sections: [...]` for web pages, `screens: [...]` for apps | `get_design_capabilities` lists the block types. |
 | A hero or section treatment | `content: { hero: { variant: "centered" } }` | Variants per block are in the UI skill's block catalog. |
-| A composition for a graphic (type-led, split, photo-led) | `layout` on `create_graphic` | Layout names are in `get_design_capabilities`. |
+| A composition for a graphic (type-led, split, photo-led) | `layout` on `create_graphic` | Layout names are in `get_design_capabilities`. For a composition of your own use `layout: "blank"` and add the elements with `edit_graphic`. |
 | The wording pattern of good examples | `content` | Write your own copy. Never reuse a reference's sentences. |
 | A reference image you want the palette and tone of | `import_asset` with its `url`, then `reference_asset_id` | The engine measures the image: scheme, dominant colour, accents. Small thumbnails give rough results, so when the reference record already lists hex values, pass those in `palette` instead. An explicit `palette` always wins over the measured one. |
 | A whole look to reuse across several designs | `create_design_system`, then `design_system_id` on every call | |
@@ -105,4 +105,8 @@ create_poster({
 
 ## What this does and does not fix
 
-References improve the choices an agent makes: colour, type, structure, wording. They do not add layouts to the engine. Graphic compositions still come from the built-in layout recipes and interface sections from the built-in block components, so two designs with the same recipe share a skeleton however different their palette and copy are. Adding recipes and block variants is the way to widen that, and [development.md](development.md) explains how.
+References improve the choices an agent makes: colour, type, structure, wording.
+
+For graphics, the agent is not limited to the built-in layouts. `create_graphic` with `layout: "blank"` opens an empty artboard, and `edit_graphic` `add_element` operations place every shape, image and line of type, so a composition learned from a reference can be built directly. The pieces on the [demo site](https://jsxcultivator.github.io/agentic-design/) were made this way, and [`scripts/demos.ts`](../scripts/demos.ts) has their full calls.
+
+Interfaces are different: sections come from the built-in block components, so two pages with the same blocks share a skeleton however different their palette, type and copy are. The `custom` block and new block variants are the way to widen that, and [development.md](development.md) explains how.

@@ -21,11 +21,15 @@ Design tools for AI agents. The code and environment variables use the short nam
 
 ADI is not an image generator wrapper. Graphics are vector documents (artboards, layers, text, shapes, gradients, masks, images). Interfaces are typed blocks that render as real React and Tailwind components, and the exported code is the same code the screenshots were taken from.
 
-| Social graphic | Landing page | Mobile app |
-|---|---|---|
-| ![Instagram post](examples/output/social/lumen-instagram.png) | ![Landing page](examples/output/landing/lumen-desktop.png) | ![Banking app](examples/output/mobile/kite-all-screens.png) |
+| Exhibition poster | Coffee bag label | Festival line-up | Seed packet |
+|---|---|---|---|
+| ![Exhibition poster](site/assets/exhibition-poster.webp) | ![Coffee bag label](site/assets/coffee-bag.webp) | ![Festival line-up](site/assets/festival-lineup.webp) | ![Seed packet](site/assets/seed-packet.webp) |
 
-All three were produced by `pnpm demo`, which drives the MCP server as an agent would (see [examples/](examples/README.md)). More results, with the exact tool calls that made them, are on the [demo site](https://jsxcultivator.github.io/agentic-design/). The banner and logo above were drawn by the graphics engine too (`pnpm build:brand`).
+| Product shot, built from three label renders | Ticket dashboard | App, six screens |
+|---|---|---|
+| ![Product shot](site/assets/coffee-shelf.webp) | ![Ticket dashboard](site/assets/box-office.webp) | ![Coffee app](site/assets/coffee-app.webp) |
+
+An agent made all of these through tool calls: it studied references, opened a blank artboard, placed every element, then inspected the result. The [demo site](https://jsxcultivator.github.io/agentic-design/) shows each piece with the exact calls behind it, and [`scripts/demos.ts`](scripts/demos.ts) is the source. `pnpm demo` runs a shorter agent session over the MCP server (see [examples/](examples/README.md)). The banner and logo above were drawn by the graphics engine too (`pnpm build:brand`).
 
 ## Design Studio
 

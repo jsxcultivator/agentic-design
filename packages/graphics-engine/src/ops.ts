@@ -79,6 +79,10 @@ function reId(el: DesignElement): DesignElement {
 
 // ---------- element normalisation ----------
 const TYPES = ['rect', 'ellipse', 'line', 'path', 'text', 'image', 'icon', 'pattern', 'group'];
+/** letterSpacing is a fraction of the font size. A pixel value such as -4 would collapse the line to one glyph, so reject it with the fix. */
+function checkTracking(v: unknown) {
+  if (v !== undefined && v !== null && !(typeof v === 'number' && v >= -0.2 && v <= 2)) throw invalid(`letterSpacing ${JSON.stringify(v)} is out of range.`, 'letterSpacing is in em (a fraction of the font size), from -0.2 to 2. For -4 px at 200 px type, pass -0.02.');
+}
 export function normalizeElement(input: Record<string, unknown>, ab: Artboard): DesignElement {
   const type = input.type as string;
   if (!TYPES.includes(type)) throw invalid(`Unknown element type "${type}".`, `Use one of: ${TYPES.join(', ')}.`);
@@ -89,6 +93,7 @@ export function normalizeElement(input: Record<string, unknown>, ab: Artboard): 
     el.fontFamily = resolveFamily(el.fontFamily);
     el.fontSize = Number(el.fontSize ?? Math.round(ab.width / 20));
     el.fontWeight ??= 400; el.fill ??= '#111111'; el.lineHeight ??= 1.2;
+    checkTracking(el.letterSpacing);
     if (!el.width) el.width = Math.min(Math.ceil(layoutText(el.text, styleOf(el)).width) + 2, Math.max(40, ab.width - el.x));
     if (!el.height) el.height = Math.ceil(layoutElement({ ...el, height: 0, fit: 'none' }).height);
   } else if (el.type === 'group') {
@@ -164,6 +169,7 @@ function applyProps(el: DesignElement, props: Record<string, unknown>) {
   if (el.type === 'text') {
     el.fontFamily = resolveFamily(el.fontFamily);
     // Auto-height: keep the box in sync with its content unless the caller sized it or it shrinks to fit.
+    checkTracking(el.letterSpacing);
     const touched = ['text', 'fontSize', 'fontFamily', 'fontWeight', 'lineHeight', 'letterSpacing', 'width', 'textTransform', 'italic'].some((k) => k in props);
     if (touched && !('height' in props) && el.fit !== 'shrink') {
       let l = layoutElement({ ...el, height: 0 } as TextElement);
