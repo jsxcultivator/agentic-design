@@ -1,6 +1,6 @@
 # Architecture
 
-ADI (Agentic Design Infrastructure) is a design engine built to be driven by agents. An agent calls a tool with a brief, gets back a real, editable design document plus a rendered image, inspects it, edits single elements, and exports files. Everything else in the system exists to make that loop reliable.
+Agentic Design (ADI for short) is a design engine built to be driven by agents. An agent calls a tool with a brief, gets back a real, editable design document plus a rendered image, inspects it, edits single elements, and exports files. Everything else in the system exists to make that loop reliable.
 
 ## System overview
 

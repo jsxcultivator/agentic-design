@@ -1,5 +1,5 @@
 {
-  "name": "agentic-design-infrastructure",
+  "name": "agentic-design",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -17,7 +17,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "vitest run -c vitest.e2e.config.ts",
-    "demo": "tsx examples/agent-demo.ts"
+    "demo": "tsx examples/agent-demo.ts",
+    "build:site": "tsx scripts/build-site.ts",
+    "build:brand": "tsx scripts/brand.ts"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--ff-mono', display
 
 export const metadata: Metadata = {
   title: { default: 'Design Studio', template: '%s | Design Studio' },
-  description: 'Create, edit, inspect and export designs produced by the Agentic Design Infrastructure API.',
+  description: 'Create, edit, inspect and export designs produced by the Agentic Design API.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

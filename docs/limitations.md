@@ -76,6 +76,10 @@ An honest list of what ADI does not do, or does only in a limited way, as of thi
 
 **No stock image or font library.** Images come from imports, generated images or native art.
 
+**Remote imports check the address before fetching, not during.** `import_asset` with a `url` resolves the host and refuses private, loopback and link-local addresses, and re-checks every redirect. The fetch itself then resolves the name again, so a hostile DNS server that changes its answer between the two lookups (DNS rebinding) is not ruled out. Put the API behind an egress firewall if it can reach sensitive internal services.
+
+**SVG uploads are sanitised with pattern matching, not a full XML parser.** Uploaded SVGs are rasterised by resvg (which runs no scripts) and served with a sandboxing Content-Security-Policy, so the sanitiser is a second layer, not the only one.
+
 ## AI providers
 
 **Adapters are not live-tested.** The OpenAI, Anthropic, Gemini, Ollama and OpenAI-compatible adapters are implemented with `fetch` and unit-tested against mocked HTTP only. They have not been run against the live vendor APIs in this repository's test run. Default model names may be outdated. See [providers.md](providers.md).

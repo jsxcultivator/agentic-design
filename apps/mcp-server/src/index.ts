@@ -3,7 +3,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult } fr
 import { AdiError } from '@adi/shared';
 import { TOOLS, runTool, toolCatalog, type Ctx, type Engine, type ToolOutput } from '@adi/design-engine';
 
-export const SERVER_INFO = { name: 'adi-design', title: 'Agentic Design Infrastructure', version: '0.1.0' };
+export const SERVER_INFO = { name: 'adi-design', title: 'Agentic Design', version: '0.1.0' };
 
 export const INSTRUCTIONS = `ADI is a design engine for agents: it turns briefs into real, editable graphics and user interfaces and shows you the rendered result.
 

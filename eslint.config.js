@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/.next/**', '**/dist/**', '.adi-data/**', 'examples/output/**', 'tests/.tmp/**', '**/next-env.d.ts', 'apps/web/postcss.config.mjs'] },
+  { ignores: ['**/node_modules/**', '**/.next/**', '**/dist/**', '.adi-data/**', 'examples/output/**', 'site/**', 'tests/.tmp/**', '**/next-env.d.ts', 'apps/web/postcss.config.mjs'] },
   ...tseslint.configs.recommended,
   {
     rules: {

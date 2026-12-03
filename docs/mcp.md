@@ -2,7 +2,7 @@
 
 ADI exposes its whole design engine as Model Context Protocol tools. An agent that speaks MCP can create graphics and interfaces, receive rendered images, inspect and edit designs, and export files without any ADI-specific client code.
 
-- Server name: `adi-design` (title "Agentic Design Infrastructure").
+- Server name: `adi-design` (title "Agentic Design").
 - Capabilities: tools only (41 tools). No resources or prompts.
 - The server sends usage instructions to the client during initialisation (create, look, inspect, refine with edits, export).
 - Source: `apps/mcp-server/src/index.ts` (server), `apps/mcp-server/src/main.ts` (stdio entry), `apps/api/src/app.ts` (HTTP endpoint). The tools themselves live in `packages/design-engine/src/tools-*.ts` and are shared with the REST API.

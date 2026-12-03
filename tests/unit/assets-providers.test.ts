@@ -34,7 +34,7 @@ describe('upload validation', () => {
     expect(v.data.toString()).not.toContain('<script');
   });
   it('blocks private, loopback and non-http URLs (SSRF)', async () => {
-    for (const u of ['http://127.0.0.1/x.png', 'http://localhost/x.png', 'http://10.0.0.5/x.png', 'http://169.254.169.254/latest/meta-data', 'http://192.168.1.1/a.png', 'http://[::1]/a.png']) await expect(fetchRemote(u, 1000, false), u).rejects.toMatchObject({ code: 'forbidden' });
+    for (const u of ['http://127.0.0.1/x.png', 'http://localhost/x.png', 'http://10.0.0.5/x.png', 'http://169.254.169.254/latest/meta-data', 'http://192.168.1.1/a.png', 'http://[::1]/a.png', 'http://[::ffff:127.0.0.1]/a.png', 'http://[::ffff:a9fe:a9fe]/a.png', 'http://[fd00::1]/a.png', 'http://[fe80::1]/a.png', 'http://0.0.0.0/a.png']) await expect(fetchRemote(u, 1000, false), u).rejects.toMatchObject({ code: 'forbidden' });
     await expect(fetchRemote('file:///etc/passwd')).rejects.toMatchObject({ code: 'invalid_input' });
     await expect(fetchRemote('not a url')).rejects.toMatchObject({ code: 'invalid_input' });
   });

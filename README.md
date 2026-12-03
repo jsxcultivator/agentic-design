@@ -1,6 +1,23 @@
-# Agentic Design Infrastructure (ADI)
+<p align="center">
+  <a href="https://jsxcultivator.github.io/agentic-design/"><img src="docs/brand/banner.png" alt="Agentic Design: design tools for AI agents" width="100%"></a>
+</p>
 
-Design tools for AI agents. An agent describes what it wants, ADI composes a real, editable design, renders it, and hands back the image. The agent can then inspect it, change single elements, and export production files.
+<p align="center">
+  <a href="https://jsxcultivator.github.io/agentic-design/"><b>Live demo</b></a> ·
+  <a href="docs/mcp.md">MCP tools</a> ·
+  <a href="docs/api.md">REST API</a> ·
+  <a href="skills/README.md">Agent skills</a> ·
+  <a href="docs/architecture.md">Architecture</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/jsxcultivator/agentic-design/actions/workflows/ci.yml"><img src="https://github.com/jsxcultivator/agentic-design/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/license-MIT-000000" alt="MIT License">
+</p>
+
+# <img src="docs/brand/logo.svg" width="28" height="28" alt="" align="top"> Agentic Design
+
+Design tools for AI agents. The code and environment variables use the short name ADI (Agentic Design Infrastructure). An agent describes what it wants, ADI composes a real, editable design, renders it, and hands back the image. The agent can then inspect it, change single elements, and export production files.
 
 ADI is not an image generator wrapper. Graphics are vector documents (artboards, layers, text, shapes, gradients, masks, images). Interfaces are typed blocks that render as real React and Tailwind components, and the exported code is the same code the screenshots were taken from.
 
@@ -8,7 +25,7 @@ ADI is not an image generator wrapper. Graphics are vector documents (artboards,
 |---|---|---|
 | ![Instagram post](examples/output/social/lumen-instagram.png) | ![Landing page](examples/output/landing/lumen-desktop.png) | ![Banking app](examples/output/mobile/kite-all-screens.png) |
 
-All three were produced by `pnpm demo`, which drives the MCP server as an agent would (see [examples/](examples/README.md)).
+All three were produced by `pnpm demo`, which drives the MCP server as an agent would (see [examples/](examples/README.md)). More results, with the exact tool calls that made them, are on the [demo site](https://jsxcultivator.github.io/agentic-design/). The banner and logo above were drawn by the graphics engine too (`pnpm build:brand`).
 
 ## Design Studio
 
@@ -74,7 +91,7 @@ Add to `config.yaml` (local mode, the engine runs inside the MCP process and nee
 mcp_servers:
   adi:
     command: node
-    args: ["/absolute/path/to/adi/apps/mcp-server/bin/adi-mcp.mjs"]
+    args: ["/absolute/path/to/agentic-design/apps/mcp-server/bin/adi-mcp.mjs"]
     env:
       ADI_DATA_DIR: "/absolute/path/to/adi-data"
     timeout: 180          # UI renders and multi-screen apps can take a while
@@ -96,7 +113,7 @@ mcp_servers:
 ### Claude Code
 
 ```bash
-claude mcp add adi -- node /absolute/path/to/adi/apps/mcp-server/bin/adi-mcp.mjs
+claude mcp add adi -- node /absolute/path/to/agentic-design/apps/mcp-server/bin/adi-mcp.mjs
 # or remote
 claude mcp add --transport http adi http://localhost:8787/mcp --header "Authorization: Bearer adi_your_key"
 ```
@@ -104,7 +121,7 @@ claude mcp add --transport http adi http://localhost:8787/mcp --header "Authoriz
 ### Cursor, Windsurf and other `mcp.json` clients
 
 ```json
-{ "mcpServers": { "adi": { "command": "node", "args": ["/absolute/path/to/adi/apps/mcp-server/bin/adi-mcp.mjs"] } } }
+{ "mcpServers": { "adi": { "command": "node", "args": ["/absolute/path/to/agentic-design/apps/mcp-server/bin/adi-mcp.mjs"] } } }
 ```
 
 ### Agents without MCP (OpenAI function calling, Qwen, anything that can do HTTP)
@@ -145,6 +162,7 @@ packages/
   asset-manager/  storage drivers, upload validation, SVG sanitising, safe remote fetch, background removal
   design-engine/  persistence, providers, task queue, the tool registry
 skills/           agent skills (Hermes format, usable by other agents)
+site/            static demo site (GitHub Pages), built by scripts/build-site.ts
 docs/  examples/  tests/
 ```
 

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Design: design tools for AI agents</title>
+<meta name="description" content="An open-source design engine that AI agents drive through MCP and REST. One tool call returns a real, editable graphic or interface and its rendered image.">
+<meta property="og:title" content="Agentic Design">
+<meta property="og:description" content="Design tools for AI agents. Real graphics and interfaces over MCP and REST.">
+<meta property="og:image" content="https://jsxcultivator.github.io/agentic-design/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  --bg:#000; --panel:#0a0a0a; --raised:#111; --line:#1f1f1f; --line-2:#333;
+  --ink:#ededed; --ink-2:#a1a1a1; --ink-3:#707070; --white:#fff;
+  --ok:#3ecf8e; --bad:#ff6166; --warn:#f5a623; --key:#79b8ff; --str:#c8e1a8;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --page:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--white);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--page);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:13px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em}
+.brand svg{width:22px;height:22px}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink-2)}
+.top nav a:hover{color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn.solid{background:var(--white);color:#000}
+.btn.solid:hover{background:#d4d4d4}
+.btn.line{border:1px solid var(--line-2);color:var(--ink)}
+.btn.line:hover{border-color:#666;background:var(--raised)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:6px}
+
+/* hero */
+.hero{position:relative;padding:104px 0 56px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;
+  mask-image:radial-gradient(ellipse 60% 70% at 50% 30%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 30%,#000 10%,transparent 75%)}
+.hero > *{position:relative}
+h1{margin:0 auto;max-width:13ch;font-size:clamp(44px,8vw,92px);line-height:1;letter-spacing:-.055em;font-weight:700;color:var(--white);text-wrap:balance}
+.lede{margin:28px auto 0;max-width:58ch;font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--ink-2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.cta .btn{height:48px;padding:0 22px;font-size:15px}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+section.first{border-top:0;padding-top:24px}
+h2{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:600;color:var(--white);max-width:20ch}
+.sub{margin:16px 0 0;max-width:62ch;color:var(--ink-2);font-size:17px}
+.head{margin-bottom:44px}
+
+/* console */
+.console{display:grid;grid-template-columns:232px minmax(0,1fr) minmax(0,1.05fr);border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--panel);min-height:560px}
+.tabs{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.tabs .group{padding:12px 10px 6px;font-size:12px;color:var(--ink-3)}
+.tab{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+.tab:hover{color:var(--white);background:var(--raised)}
+.tab[aria-selected="true"]{color:var(--white);background:#1a1a1a}
+.pane{min-width:0;display:flex;flex-direction:column}
+.pane + .pane{border-left:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.bar b{font-family:var(--mono);font-weight:400;color:var(--white)}
+.bar .right{margin-left:auto}
+pre{margin:0;padding:18px 16px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.65 var(--mono);color:var(--ink-2);tab-size:2}
+pre .k{color:var(--key)} pre .s{color:var(--str)} pre .n{color:#f0b37e} pre .p{color:var(--ink-3)}
+.result{flex:1;display:grid;place-items:center;padding:24px;background:
+  linear-gradient(45deg,#0d0d0d 25%,transparent 25%,transparent 75%,#0d0d0d 75%) 0 0/20px 20px,
+  linear-gradient(45deg,#0d0d0d 25%,transparent 25%,transparent 75%,#0d0d0d 75%) 10px 10px/20px 20px,#070707;min-height:380px}
+.result img{max-height:470px;width:auto;border-radius:4px;box-shadow:0 0 0 1px var(--line-2),0 24px 60px rgba(0,0,0,.6)}
+.result.tall{place-items:start center;max-height:520px;overflow:auto}
+.result.tall img{max-height:none;width:100%}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.note{margin-top:16px;font-size:13.5px;color:var(--ink-3);max-width:80ch}
+
+/* inspection */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{border:1px solid var(--line-2);border-radius:12px;background:var(--panel);overflow:hidden}
+.issue{padding:16px;border-top:1px solid var(--line)}
+.issue:first-of-type{border-top:0}
+.issue .row{display:flex;gap:10px;align-items:center;font-size:13px}
+.sev{font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+.sev.error{color:var(--bad)} .sev.warning{color:var(--warn)}
+.issue p{margin:8px 0 0;font-size:14.5px;color:var(--ink)}
+.issue code{display:block;margin-top:10px;padding:10px 12px;border-radius:6px;background:#000;border:1px solid var(--line);font:400 12.5px/1.5 var(--mono);color:var(--ink-2);overflow:auto;white-space:pre}
+.score{display:flex;align-items:baseline;gap:14px;padding:28px 24px}
+.score strong{font-size:64px;line-height:1;letter-spacing:-.05em;font-weight:600;color:var(--white)}
+.score span{color:var(--ink-2);font-size:15px}
+.score.bad strong{color:var(--bad)} .score.good strong{color:var(--ok)}
+.steps{margin:0;padding:0 24px 24px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:6px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:13px;color:var(--ink-3);padding-top:2px}
+.steps b{color:var(--white);font-weight:500}
+
+/* live page */
+.frame{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--panel)}
+.frame .bar .seg{display:flex;gap:2px;margin-left:auto;padding:2px;border:1px solid var(--line);border-radius:7px}
+.seg button{padding:3px 10px;border-radius:5px;font-size:12.5px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:#222;color:var(--white)}
+.stage{height:640px;display:flex;justify-content:center;background:#070707;overflow:hidden}
+.stage iframe{border:0;height:100%;width:100%;background:#fff;transition:width .25s ease}
+.files{display:grid;grid-template-columns:260px minmax(0,1fr);margin-top:24px}
+.files ul{margin:0;padding:12px;list-style:none;border-right:1px solid var(--line);font:400 12.5px/1.9 var(--mono);color:var(--ink-3);overflow:auto;max-height:420px}
+.files li.on{color:var(--white)}
+.files pre{max-height:420px}
+
+/* tools */
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.toolgrid h3{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--ink-3)}
+.toolgrid ul{margin:0;padding:0;list-style:none}
+.toolgrid li{padding:10px 0;border-top:1px solid var(--line)}
+.toolgrid code{font:400 13.5px/1.4 var(--mono);color:var(--white)}
+.toolgrid span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+
+/* connect */
+.connect{border:1px solid var(--line-2);border-radius:12px;background:var(--panel);overflow:hidden}
+.connect .bar{gap:4px;padding:0 8px}
+.connect .bar button.t{padding:5px 12px;border-radius:6px;font-size:13.5px;color:var(--ink-2)}
+.connect .bar button.t[aria-selected="true"]{background:#1a1a1a;color:var(--white)}
+.copy{margin-left:auto}
+footer{border-top:1px solid var(--line);padding:40px 0 64px;color:var(--ink-3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer a:hover{color:var(--white)}
+footer p{margin:0;max-width:70ch}
+
+@media (max-width:1000px){
+  .console{grid-template-columns:1fr}
+  .tabs{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabs .group{display:none}
+  .tab{width:auto;white-space:nowrap}
+  .pane + .pane{border-left:0;border-top:1px solid var(--line)}
+  .two,.toolgrid{grid-template-columns:1fr}
+  .files{grid-template-columns:1fr}
+  .files ul{border-right:0;border-bottom:1px solid var(--line);max-height:160px}
+  .top nav a.hide{display:none}
+  section{padding:72px 0}
+  .stage{height:520px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage iframe,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Agentic Design, home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M0 0H100V36A64 64 0 0 0 36 100H0Z"/><circle fill="#fff" cx="82" cy="82" r="18"/></svg>
+      Agentic Design
+    </a>
+    <nav aria-label="Sections">
+      <a class="hide" href="#results">Results</a>
+      <a class="hide" href="#inspect">Inspection</a>
+      <a class="hide" href="#code">Code export</a>
+      <a class="hide" href="#tools">Tools</a>
+      <a class="hide" href="#connect">Connect</a>
+    </nav>
+    <a class="btn line sm" href="https://github.com/jsxcultivator/agentic-design">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Design tools for AI agents</h1>
+      <p class="lede">Agentic Design gives an agent what a designer works with: a canvas, typography, a design system and a way to see the result. One tool call returns a real, editable design and its rendered image.</p>
+      <div class="cta">
+        <a class="btn solid" href="https://github.com/jsxcultivator/agentic-design">Get the code</a>
+        <a class="btn line" href="#connect">Connect an agent</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="first" id="results">
+    <div class="wrap">
+      <div class="console" id="console">
+        <div class="tabs" role="tablist" aria-label="Examples" id="tabs"></div>
+        <div class="pane">
+          <div class="bar"><span>Tool call</span><b id="toolname"></b></div>
+          <pre id="args" tabindex="0" aria-label="Tool arguments"></pre>
+        </div>
+        <div class="pane">
+          <div class="bar"><span>Result</span><span class="right" id="timing"></span></div>
+          <div class="result" id="result"><img id="shot" alt=""></div>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+      <p class="note" id="provenance"></p>
+    </div>
+  </section>
+
+  <section id="inspect">
+    <div class="wrap">
+      <div class="head">
+        <h2>It checks its own work</h2>
+        <p class="sub">Agents cannot fix what they cannot measure. <code class="mono">inspect_design</code> returns each problem with the element it belongs to and an edit that fixes it. Below, a subheadline was pushed off the artboard and coloured the same as its background, then the engine was asked to repair it.</p>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="score bad"><strong id="before-score"></strong><span>score after breaking it</span></div>
+          <div id="issues"></div>
+        </div>
+        <div class="card">
+          <div class="score good"><strong id="after-score"></strong><span id="after-label"></span></div>
+          <ol class="steps">
+            <li><span><b>Create</b> with one call. The response carries the layer outline, element ids and the image.</span></li>
+            <li><span><b>Look</b> at the image, then inspect: overflow, contrast, overlap, alignment, small text, responsive breaks.</span></li>
+            <li><span><b>Edit</b> the elements that need it. Nothing is regenerated, and every edit is a version you can undo.</span></li>
+            <li><span><b>Export</b> PNG, JPEG, WebP, SVG or PDF for graphics. React, HTML, Tailwind and tokens for interfaces.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="code">
+    <div class="wrap">
+      <div class="head">
+        <h2>Interfaces are code, not pictures</h2>
+        <p class="sub">A UI design is a list of typed blocks rendered by React and Tailwind components. The screenshot the agent sees and the project it exports come from the same components. This is the landing page from the first section, exported as one HTML file and running in a frame.</p>
+      </div>
+      <div class="frame">
+        <div class="bar"><span>landing-page.html</span>
+          <div class="seg" role="group" aria-label="Viewport width">
+            <button type="button" data-w="100%" aria-pressed="true">Desktop</button>
+            <button type="button" data-w="768px" aria-pressed="false">Tablet</button>
+            <button type="button" data-w="390px" aria-pressed="false">Mobile</button>
+          </div>
+        </div>
+        <div class="stage"><iframe id="live" title="Exported landing page" src="assets/landing-page.html" sandbox loading="lazy"></iframe></div>
+      </div>
+      <div class="card files">
+        <ul id="filelist" aria-label="Files in the exported React project"></ul>
+        <pre id="source" tabindex="0" aria-label="Exported source file"></pre>
+      </div>
+      <p class="note">The file list is the React export of the same design: a Vite project with Tailwind v4, one component file per family, content in typed data files.</p>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="toolcount"></h2>
+        <p class="sub">Each tool is defined once and served over MCP (stdio and HTTP) and REST with the same schema, the same validation and the same errors.</p>
+      </div>
+      <div class="toolgrid" id="toolgrid"></div>
+    </div>
+  </section>
+
+  <section id="connect">
+    <div class="wrap">
+      <div class="head">
+        <h2>Connect an agent</h2>
+        <p class="sub">Clone the repository and run <code class="mono">pnpm install</code>. In local mode the engine runs inside the MCP process: no server, no account, no API key.</p>
+      </div>
+      <div class="connect">
+        <div class="bar" role="tablist" aria-label="Client" id="clients"></div>
+        <pre id="snippet" tabindex="0"></pre>
+      </div>
+      <p class="note">Replace <code class="mono">/path/to/agentic-design</code> with where you cloned it. Full instructions for each client are in <a href="https://github.com/jsxcultivator/agentic-design/blob/main/docs/mcp.md" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">docs/mcp.md</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page is a static showcase. The images, JSON and code on it were recorded from real tool calls by <code class="mono">scripts/build-site.ts</code>; there is no hosted API behind it. Run the engine yourself to make your own.</p>
+    <a href="https://github.com/jsxcultivator/agentic-design">GitHub</a>
+    <a href="https://github.com/jsxcultivator/agentic-design/tree/main/docs">Docs</a>
+    <a href="https://github.com/jsxcultivator/agentic-design/blob/main/LICENSE">MIT License</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.ADI_DEMO;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  // JSON with light syntax colouring, built from text nodes only.
+  function json(target, value) {
+    target.textContent = '';
+    var text = JSON.stringify(value, null, 2);
+    var re = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?|true|false|null)|([{}\[\],])/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) target.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[1]) { target.appendChild(el('span', m[2] ? 'k' : 's', m[1])); if (m[2]) target.appendChild(el('span', 'p', m[2])); }
+      else if (m[3]) target.appendChild(el('span', 'n', m[3]));
+      else target.appendChild(el('span', 'p', m[4]));
+      last = re.lastIndex;
+    }
+    if (last < text.length) target.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  // ---- examples console
+  var tabs = $('tabs'), buttons = [];
+  function show(i) {
+    var ex = D.examples[i];
+    buttons.forEach(function (b, j) { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    $('toolname').textContent = ex.tool;
+    json($('args'), ex.args);
+    var img = $('shot');
+    img.src = ex.image.src; img.width = ex.image.width; img.height = ex.image.height;
+    img.alt = ex.title + ', rendered by the engine';
+    $('result').className = 'result' + (ex.image.height > ex.image.width * 1.6 ? ' tall' : '');
+    $('result').scrollTop = 0;
+    $('timing').textContent = 'returned in ' + (ex.ms / 1000).toFixed(1) + ' s';
+    var facts = $('facts'); facts.textContent = '';
+    ex.facts.forEach(function (f) { facts.appendChild(el('span', '', f)); });
+  }
+  ['graphic', 'ui'].forEach(function (kind) {
+    tabs.appendChild(el('div', 'group', kind === 'graphic' ? 'Graphics' : 'Interfaces'));
+    D.examples.forEach(function (ex, i) {
+      if (ex.kind !== kind) return;
+      var b = el('button', 'tab', ex.title);
+      b.type = 'button'; b.setAttribute('role', 'tab');
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var order = buttons.indexOf(b), next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? order + 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? order - 1 : -1;
+        if (next < 0 || next >= buttons.length) return;
+        e.preventDefault(); buttons[next].focus(); buttons[next].click();
+      });
+      buttons[i] = b; tabs.appendChild(b);
+    });
+  });
+  show(0);
+  $('provenance').textContent = 'Recorded on ' + D.generatedAt + ' from real tool calls on a 2-core server with no AI provider configured: layout, typography, copy and art all come from the native engine. Timings include rendering the preview.';
+
+  // ---- inspection
+  $('before-score').textContent = D.inspection.before.score;
+  $('after-score').textContent = D.inspection.after.score;
+  $('after-label').textContent = 'after auto_fix applied ' + D.inspection.after.applied + ' suggested edits, ' + D.inspection.after.errors + ' errors left';
+  D.inspection.before.issues.forEach(function (i) {
+    var box = el('div', 'issue'), row = el('div', 'row');
+    row.appendChild(el('span', 'sev ' + i.severity, i.severity));
+    row.appendChild(el('span', 'mono', i.code));
+    box.appendChild(row);
+    box.appendChild(el('p', '', i.message));
+    if (i.fix) box.appendChild(el('code', '', 'fix: ' + JSON.stringify(i.fix[0])));
+    $('issues').appendChild(box);
+  });
+
+  // ---- live page widths
+  var live = $('live');
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      live.style.width = b.dataset.w;
+    });
+  });
+
+  // ---- React export
+  D.react.files.forEach(function (f) { $('filelist').appendChild(el('li', f === D.react.sample ? 'on' : '', f)); });
+  $('source').textContent = D.react.source;
+
+  // ---- tools
+  $('toolcount').textContent = D.tools.length + ' tools, one registry';
+  [['graphic', 'Graphic design'], ['ui', 'Interface design'], ['general', 'Documents, assets and export']].forEach(function (g) {
+    var col = el('div'), ul = el('ul');
+    col.appendChild(el('h3', '', g[1]));
+    D.tools.filter(function (t) { return t.group === g[0]; }).forEach(function (t) {
+      var li = el('li'); li.appendChild(el('code', '', t.name)); li.appendChild(el('span', '', t.summary)); ul.appendChild(li);
+    });
+    col.appendChild(ul); $('toolgrid').appendChild(col);
+  });
+
+  // ---- connect snippets
+  var P = '/path/to/agentic-design';
+  var snippets = [
+    ['Hermes', '# ~/.hermes/config.yaml\nmcp_servers:\n  adi:\n    command: node\n    args: ["' + P + '/apps/mcp-server/bin/adi-mcp.mjs"]\n    timeout: 180\n    connect_timeout: 60'],
+    ['Claude Code', 'claude mcp add adi -- node ' + P + '/apps/mcp-server/bin/adi-mcp.mjs'],
+    ['mcp.json', '{\n  "mcpServers": {\n    "adi": {\n      "command": "node",\n      "args": ["' + P + '/apps/mcp-server/bin/adi-mcp.mjs"]\n    }\n  }\n}'],
+    ['REST', '# start the API, it prints an admin key on first run\npnpm start:api\n\ncurl -X POST http://localhost:8787/v1/tools/create_graphic \\\n  -H "Authorization: Bearer $ADI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"type":"instagram_post","description":"A premium promotional graphic for a technology brand"}\'']
+  ];
+  var clients = $('clients'), cbtns = [];
+  function pick(i) { cbtns.forEach(function (b, j) { b.setAttribute('aria-selected', String(i === j)); }); $('snippet').textContent = snippets[i][1]; clients.dataset.i = i; }
+  snippets.forEach(function (s, i) {
+    var b = el('button', 't', s[0]); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.addEventListener('click', function () { pick(i); });
+    cbtns.push(b); clients.appendChild(b);
+  });
+  var copy = el('button', 'btn line sm copy', 'Copy'); copy.type = 'button';
+  copy.addEventListener('click', function () {
+    var text = snippets[Number(clients.dataset.i)][1];
+    var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { copy.textContent = 'Select and copy'; });
+    else copy.textContent = 'Select and copy';
+  });
+  clients.appendChild(copy);
+  pick(0);
+})();
+</script>
+</body>
+</html>

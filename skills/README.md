@@ -51,7 +51,7 @@ Hermes loads skills from its skills directory, grouped in category folders. Copy
 | Default | `~/.hermes/skills/` |
 | With `HERMES_HOME` set | `$HERMES_HOME/skills/` |
 | A named profile | `~/.hermes/profiles/<profile>/skills/` |
-| Windows (this repository's development machine) | `C:/Users/Administrator/AppData/Local/hermes/skills/` |
+| Windows | `%LOCALAPPDATA%/hermes/skills/` |
 
 The folder name inside the category should match the skill name, so `skills/graphic-design` becomes `<skills dir>/creative/adi-graphic-design`.
 

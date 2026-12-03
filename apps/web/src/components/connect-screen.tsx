@@ -62,7 +62,7 @@ export function ConnectScreen() {
           <p className="font-display text-[15px] font-semibold text-accent">ADI Design Studio</p>
           <h1 className="mt-2 font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.02em]">Connect to your design API</h1>
           <p className="mt-3 text-[14px] text-muted">
-            The studio is a client of the Agentic Design Infrastructure API. Point it at a server and paste a key to browse, edit and export every design your agents make.
+            The studio is a client of the Agentic Design API. Point it at a server and paste a key to browse, edit and export every design your agents make.
           </p>
           <div className="mt-8">
             <ConnectForm />

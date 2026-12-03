@@ -57,7 +57,15 @@ function isPrivate(ip: string): boolean {
     return a === 10 || a === 127 || a === 0 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254) || (a === 100 && b >= 64 && b <= 127) || a >= 224;
   }
   const v = ip.toLowerCase();
-  return v === '::1' || v === '::' || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('fe80') || v.startsWith('::ffff:') && isPrivate(v.slice(7));
+  // IPv4-mapped IPv6, in dotted (::ffff:127.0.0.1) or hex (::ffff:7f00:1) form: judge the embedded IPv4 address.
+  const mapped = /^::ffff:(?:(\d+\.\d+\.\d+\.\d+)|([0-9a-f]{1,4}):([0-9a-f]{1,4}))$/.exec(v);
+  if (mapped) {
+    if (mapped[1]) return isPrivate(mapped[1]);
+    const hi = parseInt(mapped[2], 16), lo = parseInt(mapped[3], 16);
+    return isPrivate(`${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`);
+  }
+  // Loopback, unspecified, unique-local (fc00::/7), link-local (fe80::/10), NAT64 and other IPv4-embedding prefixes.
+  return v === '::1' || v === '::' || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) || v.startsWith('64:ff9b:') || v.startsWith('::ffff:') || v.startsWith('2002:');
 }
 
 /** Download a remote image with SSRF protection: public http(s) hosts only, redirects re-checked, size capped. */
@@ -68,7 +76,8 @@ export async function fetchRemote(url: string, maxBytes = MAX_UPLOAD_BYTES, allo
     try { u = new URL(current); } catch { throw new AdiError('invalid_input', `"${current.slice(0, 120)}" is not a valid URL.`); }
     if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new AdiError('invalid_input', 'Only http(s) URLs can be imported.', { hint: 'For local files pass `data_base64` or `path` instead.' });
     if (!allowPrivate) {
-      const addrs = net.isIP(u.hostname) ? [{ address: u.hostname }] : await dns.lookup(u.hostname, { all: true }).catch(() => { throw new AdiError('invalid_input', `Host "${u.hostname}" could not be resolved.`); });
+      const host = u.hostname.replace(/^\[|\]$/g, ''); // URL keeps the brackets around IPv6 literals
+      const addrs = net.isIP(host) ? [{ address: host }] : await dns.lookup(u.hostname, { all: true }).catch(() => { throw new AdiError('invalid_input', `Host "${u.hostname}" could not be resolved.`); });
       if (addrs.some((a) => isPrivate(a.address))) throw new AdiError('forbidden', 'That URL points to a private or loopback address and cannot be fetched.');
     }
     const res = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'ADI-asset-importer/0.1', accept: 'image/*' } });

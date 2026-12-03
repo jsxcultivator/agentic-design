@@ -74,7 +74,7 @@ export function createApp(engine: Engine, opts: AppOptions = {}) {
   // ---- public
   app.get('/health', (c) => c.json({ ok: true, service: 'adi-api', version: '0.1.0' }));
   app.get('/v1', (c) => c.json({
-    ok: true, service: 'Agentic Design Infrastructure', version: '0.1.0', docs: 'https://github.com/ (see docs/api.md in the repository)',
+    ok: true, service: 'Agentic Design', version: '0.1.0', docs: 'https://github.com/jsxcultivator/agentic-design/blob/main/docs/api.md',
     auth: 'Authorization: Bearer <api key>',
     routes: ['GET /v1/tools', 'POST /v1/tools/{name}', 'POST|GET /mcp (MCP Streamable HTTP)', 'GET /v1/designs', 'GET /v1/designs/{id}', 'POST /v1/designs/{id}/ops', 'GET /v1/assets', 'POST /v1/assets', 'GET /v1/tasks', 'GET /v1/tasks/{id}/events (SSE)', 'GET /v1/events (SSE)', 'GET /v1/keys', 'GET /v1/providers', 'GET /v1/usage'],
   }));
