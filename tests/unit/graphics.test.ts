@@ -183,6 +183,30 @@ describe('element operations', () => {
     expect(layoutText(after.text, { fontFamily: after.fontFamily, fontSize: after.fontSize, fontWeight: after.fontWeight }, after.width).lines).toHaveLength(1);
     expect(after.x + after.width).toBeLessThanOrEqual(next.artboards[0].width);
   });
+  it('sets longer copy smaller so it stays in its box instead of growing over its neighbours', () => {
+    const doc = make();
+    const before = byRole(doc, 'headline'), brand = byRole(doc, 'brand');
+    const { doc: next } = applyGraphicOps(doc, [{ op: 'update_element', where: { role: 'headline' }, props: { text: 'Know what happened before the meeting ends today' } }]);
+    const after = byRole(next, 'headline');
+    expect(after.fontSize).toBeLessThan(before.fontSize);
+    expect(after.fontSize).toBeGreaterThanOrEqual(before.fontSize * 0.45);
+    expect(after.height).toBeLessThanOrEqual(before.height + 1);
+    expect(after.y).toBeGreaterThanOrEqual(before.y - 1); // bottom-anchored: it did not climb
+    expect(after.y).toBeGreaterThan(brand.y + brand.height);
+    // An explicit size is respected as given.
+    const forced = byRole(applyGraphicOps(doc, [{ op: 'update_element', where: { role: 'headline' }, props: { text: 'Know what happened before the meeting ends today', fontSize: before.fontSize } }]).doc, 'headline');
+    expect(forced.fontSize).toBe(before.fontSize);
+  });
+  it('keeps edge-pinned elements pinned when the aspect ratio changes', () => {
+    const doc = make();
+    const next = applyGraphicOps(doc, [{ op: 'resize_artboard', width: 1080, height: 1920 }]).doc;
+    const ab = next.artboards[0];
+    const brand = byRole(next, 'brand'), cta = byRole(next, 'cta'), head = byRole(next, 'headline');
+    expect(brand.y).toBeCloseTo(byRole(doc, 'brand').y, 0); // header stays at the top
+    expect(ab.height - (cta.y + cta.height)).toBeCloseTo(1350 - (byRole(doc, 'cta').y + byRole(doc, 'cta').height), 0); // body keeps its bottom margin
+    expect(head.x).toBeCloseTo(byRole(doc, 'headline').x, 0);
+    expect(head.y).toBeGreaterThan(brand.y + brand.height + 200);
+  });
   it('adds, duplicates, reorders, groups, ungroups and removes', () => {
     let doc = make();
     const ab = () => doc.artboards[0];

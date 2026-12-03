@@ -134,6 +134,15 @@ curl -X POST http://localhost:8787/v1/tools/create_landing_page \
   -d '{"description":"A premium SaaS landing page for an AI analytics product","style":"minimal, editorial, sophisticated"}'
 ```
 
+### Give the agent references
+
+Designs come out generic when the agent has not looked at anything first. Two free reference servers pair with this engine: [Inspo](https://inspomcp.dev/mcp) for interfaces and [Made Good Designs](https://madegooddesigns.com/design-mcp-server/) for graphics. [docs/inspiration.md](docs/inspiration.md) has the setup and shows how what the agent finds maps onto tool parameters, and the bundled skills tell the agent to study references before it creates.
+
+```bash
+claude mcp add --transport http inspo https://inspomcp.dev/api/mcp
+claude mcp add --transport http mgd https://madegooddesigns.com/inspiration/mcp
+```
+
 Details and more clients: [docs/mcp.md](docs/mcp.md), [docs/api.md](docs/api.md). Agent skills that teach an agent how to design well with these tools are in [skills/](skills/README.md).
 
 ## Architecture
@@ -202,7 +211,7 @@ API keys are stored as SHA-256 hashes and scoped to a project. Requests are rate
 
 ## Documentation
 
-[Architecture](docs/architecture.md) · [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [MCP](docs/mcp.md) · [REST API](docs/api.md) · [Providers](docs/providers.md) · [Exports](docs/exports.md) · [Skills](docs/skills.md) · [Development](docs/development.md) · [Deployment](docs/deployment.md) · [Limitations](docs/limitations.md)
+[Architecture](docs/architecture.md) · [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [MCP](docs/mcp.md) · [REST API](docs/api.md) · [Providers](docs/providers.md) · [Exports](docs/exports.md) · [Skills](docs/skills.md) · [Inspiration](docs/inspiration.md) · [Development](docs/development.md) · [Deployment](docs/deployment.md) · [Limitations](docs/limitations.md)
 
 ## License
 

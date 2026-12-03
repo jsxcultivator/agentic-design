@@ -8,7 +8,7 @@ import {
   AdiError, VIEWPORTS, slugify, titleCase,
 } from '@adi/shared';
 import { resolveTheme, type ThemeOverrides } from '@adi/design-system';
-import { flatten, type GraphicBrief } from '@adi/graphics-engine';
+import { flatten, listFonts, resolveFamily, type GraphicBrief } from '@adi/graphics-engine';
 import { renderBoardHtml, renderScreenHtml, findScreen, type UiBrief } from '@adi/ui-engine';
 import { browserAvailable, closeBrowser, renderArtboard, screenshotHtml } from '@adi/renderer';
 import { GRAPHIC_FORMATS, UI_FORMATS } from '@adi/export-engine';
@@ -138,11 +138,17 @@ export class Engine {
 
   // ------------------------------------------------------------------ themes, copy, references
   async themeFor(ctx: Ctx, o: ThemeOverrides & { style?: string; description?: string; seed?: number; variant?: number; design_system_id?: string; reference_asset_id?: string }, notes: string[]): Promise<Theme | undefined> {
+    // Only bundled fonts can be set. Say so instead of silently falling back, so the agent can pick a real one.
+    for (const [slot, family] of Object.entries(o.fonts ?? {})) {
+      if (typeof family === 'string' && family && resolveFamily(family).toLowerCase() !== family.toLowerCase().replace(/["']/g, '').trim()) notes.push(`Font "${family}" (${slot}) is not bundled, so ${resolveFamily(family)} was used. Bundled families: ${listFonts().map((f) => f.family).join(', ')}.`);
+    }
     if (o.design_system_id) return (await this.store.getDesignSystem(ctx.projectId, o.design_system_id)).theme;
     if (o.reference_asset_id) {
       const a = await this.analyzeAsset(ctx, o.reference_asset_id);
-      notes.push(`Style reference analysed: ${a.dark ? 'dark' : 'light'} scheme, dominant ${a.background}, accents ${a.accents.join(', ') || 'none'}. Its palette and tone inform the theme; nothing from the reference is copied.`);
-      return resolveTheme({ ...o, dark: a.dark, palette: [...a.accents.slice(0, 2), ...(a.accents.length ? [] : [a.foreground])] });
+      // What the caller states outright (palette, dark) beats what was measured from the picture.
+      const explicit = !!o.palette?.length;
+      notes.push(`Style reference analysed: ${a.dark ? 'dark' : 'light'} scheme, dominant ${a.background}, accents ${a.accents.join(', ') || 'none'}. ${explicit ? 'Your `palette` was kept; the reference set the light or dark scheme' : 'Its palette and tone inform the theme'}; nothing from the reference is copied.`);
+      return resolveTheme({ ...o, dark: o.dark ?? a.dark, palette: explicit ? o.palette : [...a.accents.slice(0, 2), ...(a.accents.length ? [] : [a.foreground])] });
     }
     return undefined;
   }

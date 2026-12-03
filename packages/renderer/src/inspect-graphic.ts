@@ -74,7 +74,15 @@ async function inspectArtboard(ab: Artboard, doc: GraphicDoc, o: SvgOptions): Pr
     const out = { l: -b.x, t: -b.y, r: b.x + b.width - ab.width, b: b.y + b.height - ab.height };
     const worst = Math.max(out.l, out.t, out.r, out.b);
     if (worst > 1) {
-      const dx = out.r > 1 ? -(out.r + min * 0.05) : out.l > 1 ? out.l + min * 0.05 : 0, dy = out.b > 1 ? -(out.b + min * 0.05) : out.t > 1 ? out.t + min * 0.05 : 0;
+      let dx = out.r > 1 ? -(out.r + min * 0.05) : out.l > 1 ? out.l + min * 0.05 : 0;
+      const dy = out.b > 1 ? -(out.b + min * 0.05) : out.t > 1 ? out.t + min * 0.05 : 0;
+      // Prefer the edge the other text already lines up on over "just inside the artboard".
+      if (dx !== 0 && (t.align ?? 'left') === 'left') {
+        const counts = new Map<number, number>();
+        for (const o2 of texts) if (o2.id !== t.id && (o2.align ?? 'left') === 'left') { const x = Math.round(ink.get(o2.id)!.x); if (x >= 0 && x + b.width <= ab.width) counts.set(x, (counts.get(x) ?? 0) + 1); }
+        const shared = [...counts.entries()].sort((p, q) => q[1] - p[1] || Math.abs(p[0] - (b.x + dx)) - Math.abs(q[0] - (b.x + dx)))[0];
+        if (shared) dx = shared[0] - b.x;
+      }
       const tooBig = b.width > ab.width * 0.95 || b.height > ab.height * 0.95;
       push({ code: 'out_of_bounds', severity: 'error', elementId: t.id, message: `${label} extends ${Math.round(worst)}px outside the artboard and will be clipped.`, suggestion: tooBig ? 'Reduce the font size or narrow the text box so it wraps.' : 'Move it back inside the artboard.', fix: tooBig ? [{ op: 'update_element', id: t.id, props: { fontSize: Math.floor(t.fontSize * Math.min(0.9, (ab.width * 0.86) / Math.max(1, b.width))) } }] : [{ op: 'transform_element', id: t.id, dx: Math.round(dx), dy: Math.round(dy) }], data: { overflowPx: Math.round(worst) } });
     } else {

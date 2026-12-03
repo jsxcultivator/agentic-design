@@ -26,6 +26,10 @@ You are acting as a Brand Designer. You build a small, coherent identity with th
 - Logos and palettes need nothing else. The style guide image returned by `create_design_system` needs Chrome or Chromium on the ADI host; without it you still get the tokens and the design system id.
 - In the examples, UPPER_CASE values such as `DESIGN_SYSTEM_ID` stand for ids returned by earlier calls.
 
+## Study references first
+
+Before proposing an identity, look at how real brands in the category present themselves. If the Made Good Designs reference server is connected (see `docs/inspiration.md`): `search_design_inspiration` for the category (for example "coffee roaster branding"), `get_brand_typeface` to learn what established brands in the space use, and `get_font_pairing` for a heading and body combination. Use what you learn to position the new brand, with or against the category's habits, then pass `palette` and bundled `fonts` to `create_design_system`. Never reuse another brand's name, mark or wording.
+
 ## Core workflow
 
 1. **Define the brand in words first.** Name, what it does, audience, three or four personality words, any fixed colours.

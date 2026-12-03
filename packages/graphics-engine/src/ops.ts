@@ -154,6 +154,7 @@ function select(doc: GraphicDoc, sel: Selector): DesignElement[] {
 const READONLY = new Set(['id', 'type', 'children']);
 function applyProps(el: DesignElement, props: Record<string, unknown>) {
   const before = el.type === 'text' ? layoutElement(el) : null;
+  const prevHeight = el.height;
   for (const [k, v] of Object.entries(props)) {
     if (READONLY.has(k)) continue;
     if ((k === 'x' || k === 'y') && el.type === 'group') { translate(el, k === 'x' ? Number(v) - el.x : 0, k === 'y' ? Number(v) - el.y : 0); continue; }
@@ -165,7 +166,21 @@ function applyProps(el: DesignElement, props: Record<string, unknown>) {
     // Auto-height: keep the box in sync with its content unless the caller sized it or it shrinks to fit.
     const touched = ['text', 'fontSize', 'fontFamily', 'fontWeight', 'lineHeight', 'letterSpacing', 'width', 'textTransform', 'italic'].some((k) => k in props);
     if (touched && !('height' in props) && el.fit !== 'shrink') {
-      const l = layoutElement({ ...el, height: 0 } as TextElement);
+      let l = layoutElement({ ...el, height: 0 } as TextElement);
+      // New words in the same box: when only the copy changed and it now needs more room than the
+      // element had, set it smaller (down to 45%) so it keeps its place in the composition, as a
+      // designer would, and does not grow over its neighbours.
+      const copyOnly = 'text' in props && !['fontSize', 'width', 'lineHeight', 'fit'].some((k) => k in props);
+      if (copyOnly && before && prevHeight > 0 && l.height > prevHeight * 1.02) {
+        let lo = el.fontSize * 0.45, hi = el.fontSize;
+        for (let i = 0; i < 14; i++) {
+          const mid = (lo + hi) / 2;
+          const t = layoutElement({ ...el, height: 0, fontSize: mid } as TextElement);
+          if (t.height <= prevHeight && t.width <= el.width + 0.5) lo = mid; else hi = mid;
+        }
+        el.fontSize = Math.round(lo * 10) / 10;
+        l = layoutElement({ ...el, height: 0 } as TextElement);
+      }
       const nh = Math.ceil(l.height);
       // Bottom/middle anchored text keeps its anchor when its height changes.
       if (before && el.verticalAlign === 'bottom') el.y += el.height - nh;
@@ -318,12 +333,29 @@ export function resizeArtboard(ab: Artboard, width: number, height: number, mode
   if (!(width > 0 && height > 0) || width > 10000 || height > 10000) throw invalid('Artboard size must be between 1 and 10000 px per side.');
   if (mode === 'scale') {
     const s = Math.min(width / ab.width, height / ab.height);
-    const ox = (width - ab.width * s) / 2, oy = (height - ab.height * s) / 2;
     const ow = ab.width, oh = ab.height;
+    const ex = width - ow * s, ey = height - oh * s; // room left over on each axis when the aspect ratio changes
+    const isFullBleed = (el: DesignElement) => el.role === 'background' || (el.x <= 1 && el.y <= 1 && el.width >= ow - 2 && el.height >= oh - 2);
+    const isDeco = (el: DesignElement) => el.role === 'decoration';
+    const cy = (el: DesignElement) => (el.y + el.height / 2) / oh;
+    // Instead of floating the old layout in the middle of the new canvas, keep what was pinned to an
+    // edge pinned to that edge: header items stay at the top, the main block keeps its bottom anchor.
+    const content = ab.elements.filter((el) => !isFullBleed(el) && !isDeco(el));
+    const header = new Set(content.filter((el) => cy(el) < 0.3 && el.height < oh * 0.25));
+    const body = content.filter((el) => !header.has(el));
+    const bodyTop = Math.min(...body.map((el) => el.y)), bodyBottom = Math.max(...body.map((el) => el.y + el.height));
+    const bodyAnchor = body.length && (bodyTop + bodyBottom) / 2 / oh > 0.55 && (oh - bodyBottom) / oh < 0.15 ? 1 : 0.5;
+    const anchorX = (el: DesignElement) => {
+      if (el.type === 'text') return el.align === 'center' ? 0.5 : el.align === 'right' ? 1 : 0;
+      const left = el.x, right = ow - (el.x + el.width);
+      return Math.abs(left - right) < ow * 0.02 ? 0.5 : left < right ? 0 : 1;
+    };
     for (const el of ab.elements) {
-      const fullBleed = el.role === 'background' || (el.x <= 1 && el.y <= 1 && el.width >= ow - 2 && el.height >= oh - 2);
-      if (fullBleed) scaleElement(el, width / ow, height / oh, 0, 0);
-      else { scaleElement(el, s, s, 0, 0); translate(el, ox, oy); }
+      if (isFullBleed(el)) { scaleElement(el, width / ow, height / oh, 0, 0); continue; }
+      const fx = isDeco(el) ? (el.x + el.width / 2) / ow : anchorX(el);
+      const fy = isDeco(el) ? cy(el) : header.has(el) ? 0 : bodyAnchor;
+      scaleElement(el, s, s, 0, 0);
+      translate(el, ex * fx, ey * fy);
     }
   }
   ab.width = Math.round(width); ab.height = Math.round(height);

@@ -309,6 +309,11 @@ describe('assets, async tasks and variations over MCP', () => {
     fs.writeFileSync(local, photo);
     expect((await ok('import_asset', { path: local })).data.mime).toBe('image/png');
     fs.rmSync(local, { force: true });
+    // An explicit palette beats what was measured from the reference; unknown fonts are reported, not silently swapped.
+    const guided = await ok('create_graphic', { description: 'Poster for Northwind', reference_asset_id: asset.data.asset_id, palette: ['#E8483A'], fonts: { display: 'Poly Sans' }, content: { headline: 'Take control' } });
+    expect(guided.data.theme.colors.brand.toLowerCase()).toBe('#e8483a');
+    expect(guided.data.notes.join(' ')).toMatch(/Font "Poly Sans" \(display\) is not bundled/);
+    expect(guided.data.notes.join(' ')).toContain('Your `palette` was kept');
     const ref = await ok('analyze_design_reference', { asset_id: asset.data.asset_id });
     expect(ref.data).toMatchObject({ scheme: 'light' });
     expect(ref.data.accents.length).toBeGreaterThan(0);
