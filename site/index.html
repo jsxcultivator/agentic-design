@@ -103,6 +103,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 /* brand */
 .brandgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .brandgrid figure{margin:0}
+.brandgrid>*{min-width:0}
 .brandgrid figcaption,.cap2{font-size:14px;margin-top:10px;color:#bdbdbd}
 .brandgrid figcaption b,.cap2 b{color:#fff;font-weight:600}
 .g3{grid-column:span 3}.g4{grid-column:span 4}.g5{grid-column:span 5}.g6{grid-column:span 6}.g7{grid-column:span 7}.g8{grid-column:span 8}.g12{grid-column:span 12}
@@ -117,7 +118,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 .live .frame{overflow:hidden}
 .live iframe{border:0;display:block;transform-origin:0 0}
 .crop{aspect-ratio:16/10;overflow:hidden}.crop img{width:100%}
-.files{columns:2;font:13px/1.7 var(--mono);list-style:none;margin:12px 0 0;padding:0;color:#bdbdbd}
+.files{overflow-wrap:anywhere;columns:2;font:13px/1.7 var(--mono);list-style:none;margin:12px 0 0;padding:0;color:#bdbdbd}
 details.src{margin-top:14px}details.src summary{cursor:pointer;font-weight:600}
 details.src pre{margin-top:10px;background:#1b1b1b;padding:14px;max-height:320px;overflow:auto;color:#eee}
 
@@ -178,7 +179,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   .stage{position:static;height:auto}.stage img{max-height:70vh}
   .fix{grid-template-columns:repeat(2,minmax(0,1fr))}.fix>div{grid-column:1/-1}
   .refs{grid-template-columns:minmax(0,1fr)}
-  .g3,.g4{grid-column:span 6}.g5,.g6,.g7,.g8{grid-column:span 12}
+  .g3,.g4{grid-column:span 6}.g5,.g6,.g7,.g8,.brandgrid .wide,.brandgrid div.g4{grid-column:span 12}
   .dlg .pic,.dlg .txt{max-height:none}.dlg{overflow:auto}
   .files{columns:1}
 }
@@ -258,7 +259,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dlgtitle"><div class="dlg">
-  <div class="pic" id="dlgpic"><img id="dlgimg" alt=""></div>
+  <div class="pic" id="dlgpic"><img id="dlgimg" alt="" src="assets/logo.svg"></div>
   <div class="txt"><button class="close" id="dlgclose">Close</button><h3 id="dlgtitle"></h3><div class="facts" id="dlgmeta"></div><div id="dlgstudy"></div><div id="dlgcalls"></div></div>
 </div></dialog>
 
@@ -324,7 +325,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
   // ---- brand
   const fig = (id, cls, note, crop) => { const w = W[id]; return w ? `<figure class="${cls}"><button data-work="${id}" aria-label="${esc(w.title)}: see how it was made">${crop ? `<div class="crop">${img(w.image, w.title, true)}</div>` : img(w.image, w.title, true)}</button><figcaption><b>${esc(w.title)}.</b> ${esc(note)}</figcaption></figure>` : ''; };
-  $('#brandgrid').innerHTML = fig('coffee-bag', 'g3', 'Drawn from a blank artboard in 3 calls.') + fig('coffee-bag-huila', 'g3', 'One edit call.') + fig('coffee-bag-nyeri', 'g3', 'One edit call.') + `<figure class="g3"><div style="background:#1b1b1b;padding:18px;height:100%"><h3 style="margin-bottom:10px">Exports as code</h3><p class="cap2" style="margin:0">The shop page below is real React and Tailwind. ${D.react.files.length} files:</p><ul class="files" style="columns:1">${D.react.files.slice(0, 9).map((f) => `<li>${esc(f)}</li>`).join('')}${D.react.files.length > 9 ? `<li>and ${D.react.files.length - 9} more</li>` : ''}</ul><details class="src"><summary>Read one of them</summary><pre>${esc(D.react.source.slice(0, 2600))}</pre></details></div></figure>`
+  $('#brandgrid').innerHTML = fig('coffee-bag', 'g3', 'Drawn from a blank artboard in 3 calls.') + fig('coffee-bag-huila', 'g3', 'One edit call.') + fig('coffee-bag-nyeri', 'g3', 'One edit call.') + `<figure class="g3 wide"><div style="background:#1b1b1b;padding:18px;height:100%"><h3 style="margin-bottom:10px">Exports as code</h3><p class="cap2" style="margin:0">The shop page below is real React and Tailwind. ${D.react.files.length} files:</p><ul class="files" style="columns:1">${D.react.files.slice(0, 9).map((f) => `<li>${esc(f)}</li>`).join('')}${D.react.files.length > 9 ? `<li>and ${D.react.files.length - 9} more</li>` : ''}</ul><details class="src"><summary>Read one of them</summary><pre>${esc(D.react.source.slice(0, 2600))}</pre></details></div></figure>`
     + `<div class="g8 live"><div class="bar"><span>The exported shop page, live. Scroll inside it.</span><button class="seg" data-vw="100%" aria-pressed="true">Desktop</button><button class="seg" data-vw="390px" aria-pressed="false">Phone</button></div><div class="frame" id="frame"><iframe src="assets/store.html" title="Exported shop page for Kiln"></iframe></div></div>`
     + `<div class="g4" style="display:grid;gap:clamp(12px,1.6vw,24px);align-content:start">` + fig('coffee-shelf', '', 'The three renders, reused as assets for the hero.') + fig('coffee-app', '', 'Same palette, type and label art.') + `</div>`
     + fig('box-office', 'g12', 'A different brand, the festival from the poster: its ticket dashboard, from one call with real content.', true);
