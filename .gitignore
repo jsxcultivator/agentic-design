@@ -1,0 +1,13 @@
+node_modules
+.next
+dist
+.env
+.env.local
+.adi-data
+*.log
+coverage
+.turbo
+examples/output/tmp
+tests/.tmp
+scripts/dbg.ts
+*.tsbuildinfo

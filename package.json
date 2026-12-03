@@ -1,0 +1,47 @@
+{
+  "name": "agentic-design-infrastructure",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev:api": "tsx watch apps/api/src/main.ts",
+    "start:api": "tsx apps/api/src/main.ts",
+    "mcp": "tsx apps/mcp-server/src/main.ts",
+    "dev:web": "pnpm --filter @adi/web dev",
+    "build:web": "pnpm --filter @adi/web build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm --filter @adi/web typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "vitest run -c vitest.e2e.config.ts",
+    "demo": "tsx examples/agent-demo.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "vitest": "^3.0.0",
+    "eslint": "^9.17.0",
+    "typescript-eslint": "^8.19.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@adi/shared": "workspace:*",
+    "@adi/design-system": "workspace:*",
+    "@adi/graphics-engine": "workspace:*",
+    "@adi/ui-engine": "workspace:*",
+    "@adi/renderer": "workspace:*",
+    "@adi/export-engine": "workspace:*",
+    "@adi/asset-manager": "workspace:*",
+    "@adi/design-engine": "workspace:*",
+    "@adi/mcp-server": "workspace:*",
+    "sharp": "^0.34.0",
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "zod": "^3.24.0"
+  }
+}

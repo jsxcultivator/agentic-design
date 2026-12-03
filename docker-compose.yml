@@ -1,0 +1,65 @@
+# Local stack: Postgres, Redis, MinIO (S3-compatible storage), the API and the dashboard.
+#   docker compose up --build
+# Dashboard: http://localhost:3000   API: http://localhost:8787   MinIO console: http://localhost:9001
+# The admin API key is printed in the api logs on first start (docker compose logs api)
+# unless you set ADI_ADMIN_KEY below.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: adi, POSTGRES_PASSWORD: adi, POSTGRES_DB: adi }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U adi"], interval: 5s, timeout: 3s, retries: 20 }
+
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment: { MINIO_ROOT_USER: minioadmin, MINIO_ROOT_PASSWORD: minioadmin }
+    ports: ["9001:9001"]
+    volumes: [miniodata:/data]
+    healthcheck: { test: ["CMD", "mc", "ready", "local"], interval: 5s, timeout: 3s, retries: 20 }
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on: { minio: { condition: service_healthy } }
+    entrypoint: ["/bin/sh", "-c", "mc alias set local http://minio:9000 minioadmin minioadmin && mc mb --ignore-existing local/adi-assets"]
+
+  api:
+    build: { context: ., target: api }
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+    environment:
+      PORT: 8787
+      ADI_PUBLIC_URL: http://localhost:8787
+      ADI_CORS_ORIGINS: http://localhost:3000
+      ADI_SECRET: ${ADI_SECRET:-dev-only-secret-change-me}
+      ADI_ADMIN_KEY: ${ADI_ADMIN_KEY:-}
+      DATABASE_URL: postgres://adi:adi@postgres:5432/adi
+      REDIS_URL: redis://redis:6379
+      S3_BUCKET: adi-assets
+      S3_REGION: us-east-1
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY_ID: minioadmin
+      S3_SECRET_ACCESS_KEY: minioadmin
+      S3_FORCE_PATH_STYLE: "true"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports: ["8787:8787"]
+    volumes: [adidata:/data]
+    # Chromium runs with its own sandbox disabled inside the container, so the container is the boundary.
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  web:
+    build: { context: ., target: web, args: { NEXT_PUBLIC_ADI_API_URL: http://localhost:8787 } }
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+volumes: { pgdata: {}, miniodata: {}, adidata: {} }

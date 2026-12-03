@@ -1,0 +1,29 @@
+{
+  "name": "@adi/design-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@adi/shared": "workspace:*",
+    "@adi/design-system": "workspace:*",
+    "@adi/graphics-engine": "workspace:*",
+    "@adi/ui-engine": "workspace:*",
+    "@adi/renderer": "workspace:*",
+    "@adi/export-engine": "workspace:*",
+    "@adi/asset-manager": "workspace:*",
+    "@electric-sql/pglite": "^0.2.15",
+    "pg": "^8.13.0",
+    "ioredis": "^5.4.2",
+    "sharp": "^0.34.0",
+    "zod": "^3.24.0",
+    "zod-to-json-schema": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10"
+  }
+}

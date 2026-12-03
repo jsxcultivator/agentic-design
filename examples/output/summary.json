@@ -1,0 +1,71 @@
+[
+  {
+    "deliverable": "social media graphic",
+    "design_id": "dsn_ghkadgqprt",
+    "layout": "bold-type",
+    "theme": "ink-electric",
+    "inspection": {
+      "score": 94,
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "issues": [
+        "warning low_contrast: eyebrow \"New release\" has a contrast ratio of 3.67:1 against its background (#2c458f); WCAG AA needs 4.5:1."
+      ]
+    }
+  },
+  {
+    "deliverable": "SaaS landing page",
+    "design_id": "dsn_73e0w9ng0k",
+    "theme": "porcelain",
+    "sections": [
+      "nav",
+      "hero",
+      "features",
+      "testimonials",
+      "pricing",
+      "faq",
+      "footer"
+    ],
+    "inspection": {
+      "score": 100,
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "issues": []
+    }
+  },
+  {
+    "deliverable": "mobile application",
+    "design_id": "dsn_uzfgc3g1jz",
+    "design_system_id": "dsy_qzxwac0zz8",
+    "screens": [
+      "Onboarding",
+      "Login",
+      "Register",
+      "Home",
+      "Transactions",
+      "Transaction details",
+      "Cards",
+      "Transfer",
+      "Profile",
+      "Settings"
+    ],
+    "inspection": {
+      "score": 100,
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "issues": []
+    }
+  }
+]
